@@ -1,0 +1,213 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:view.export.name",
+  "state": {
+    "period": "week",
+    "date": "",
+    "reportZone": "",
+    "filename": "Time.csv"
+  },
+  "dataSources": [
+    {
+      "id": "dest",
+      "operation": "destination",
+      "input": {
+        "limit": 1
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "report",
+      "name": "@l10n:report",
+      "operation": "report",
+      "input": {
+        "period": "$state.period",
+        "date": "$state.date",
+        "timeZone": "$state.reportZone",
+        "csv": true
+      }
+    },
+    {
+      "id": "stage",
+      "name": "@l10n:stage",
+      "operation": "stage",
+      "input": {
+        "name": "$state.filename",
+        "params": {
+          "text": "$result.csv",
+          "format": "csv"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "name": "@l10n:save",
+      "operation": "save",
+      "input": {
+        "name": "$state.filename",
+        "directory": "$data.dest.directory",
+        "handle": "$result.file"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:saveHelp"
+    },
+    {
+      "type": "input",
+      "id": "filename",
+      "title": "@l10n:filename",
+      "required": true
+    },
+    {
+      "type": "segmented",
+      "id": "period",
+      "title": "@l10n:period",
+      "options": [
+        "week",
+        "month"
+      ],
+      "optionLabels": [
+        "@l10n:week",
+        "@l10n:month"
+      ]
+    },
+    {
+      "type": "input",
+      "id": "date",
+      "title": "@l10n:date"
+    },
+    {
+      "type": "input",
+      "id": "reportZone",
+      "title": "@l10n:reportZone"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:reportHelp"
+    },
+    {
+      "type": "button",
+      "action": "report",
+      "title": "@l10n:report"
+    },
+    {
+      "type": "result",
+      "action": "report",
+      "title": "@l10n:totals",
+      "fields": [
+        "from",
+        "through",
+        "timeZone",
+        "elapsed",
+        "seconds",
+        "overlapSeconds"
+      ],
+      "columns": {
+        "from": {
+          "label": "@l10n:from"
+        },
+        "through": {
+          "label": "@l10n:through"
+        },
+        "timeZone": {
+          "label": "@l10n:timeZone"
+        },
+        "elapsed": {
+          "label": "@l10n:elapsed"
+        },
+        "seconds": {
+          "label": "@l10n:seconds"
+        },
+        "overlapSeconds": {
+          "label": "@l10n:overlapSeconds"
+        }
+      },
+      "itemsKey": "totals"
+    },
+    {
+      "type": "result",
+      "action": "report",
+      "title": "@l10n:days",
+      "fields": [
+        "day",
+        "project",
+        "tags",
+        "elapsed",
+        "seconds"
+      ],
+      "columns": {
+        "day": {
+          "label": "@l10n:day"
+        },
+        "project": {
+          "label": "@l10n:project"
+        },
+        "tags": {
+          "label": "@l10n:tags"
+        },
+        "elapsed": {
+          "label": "@l10n:elapsed"
+        },
+        "seconds": {
+          "label": "@l10n:seconds"
+        }
+      },
+      "itemsKey": "items"
+    },
+    {
+      "type": "button",
+      "action": "stage",
+      "title": "@l10n:stage"
+    },
+    {
+      "type": "result",
+      "action": "stage",
+      "title": "@l10n:stage",
+      "fields": [
+        "summary",
+        "warning"
+      ],
+      "columns": {
+        "summary": {
+          "label": "@l10n:summary"
+        },
+        "warning": {
+          "label": "@l10n:warning"
+        }
+      }
+    },
+    {
+      "type": "button",
+      "action": "save",
+      "title": "@l10n:save"
+    },
+    {
+      "type": "result",
+      "action": "save",
+      "title": "@l10n:save",
+      "fields": [
+        "name",
+        "status",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:name"
+        },
+        "status": {
+          "label": "@l10n:status"
+        },
+        "digest": {
+          "label": "@l10n:digest"
+        }
+      },
+      "itemsKey": "items"
+    }
+  ]
+}

@@ -74,3 +74,34 @@ events. Split long sessions before reaching these limits. The report scans up
 to 600 overlapping records including adjacent days and exports up to 100,000
 characters. Choose a shorter period for dense libraries. No truncated total is
 returned on overflow.
+
+## Native controls
+
+Bind the timer view and optional Current timer widget to the same connector.
+The widget shows a host snapshot and opens the matching timer view. It can
+refresh while visible once per minute. Open the start form, enter the project,
+preview and submit for approval. The host clock is sampled on preview. Refresh
+before another change. Use history to verify a stored change or prepare a
+correction. A Chat reference includes only project and endpoints. Avoid sharing
+it if those fields are sensitive. Archive and paging filters apply on refresh.
+
+The optional Export hours view needs file v1 and format v1 with the data
+processor. Use the same connector with only an output directory selected on
+the host. Restrict export access to trusted clients. No input directory is
+needed. Select period, date, zone and a new .csv file name before preview.
+Changing the form invalidates prior results. If the processor is unavailable,
+stop and check support before attempting another export.
+
+For an opt-in integration check, set AIDES_DEBUG_SERVER to a disposable debug
+AidesServer executable alongside AidesComponentRunner and AidesFormatRunner.
+Use the tools checkout above. The test starts its own isolated loopback host
+and pairs two synthetic clients, including a host file chooser fixture.
+
+~~~sh
+node test/isolated.mts dist/*.zip
+~~~
+
+For an explicit negative test on an older host without the data processor, set
+EXPECT_UNAVAILABLE_DATA=1. Review the printed limitation. The normal test
+requires successful creation and independent CSV verification. Use
+test/preview.json for offline desktop previews in both languages.

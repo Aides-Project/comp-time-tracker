@@ -1,0 +1,65 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:widget.current.name",
+  "target": "tracker",
+  "size": "medium",
+  "refresh": 60,
+  "dataSources": [
+    {
+      "id": "timer",
+      "operation": "current",
+      "input": {}
+    }
+  ],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "source": "timer",
+          "title": "@l10n:signal",
+          "fields": [
+            "signal"
+          ]
+        },
+        {
+          "type": "stat",
+          "source": "timer",
+          "title": "@l10n:elapsed",
+          "fields": [
+            "elapsed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "source": "timer",
+      "title": "@l10n:project",
+      "fields": [
+        "project"
+      ]
+    },
+    {
+      "type": "text",
+      "source": "timer",
+      "fields": [
+        "asOf"
+      ],
+      "columns": {
+        "asOf": {
+          "label": "@l10n:asOf",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:explain"
+    }
+  ]
+}

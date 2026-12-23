@@ -40,15 +40,16 @@ function paused(row) {
 function current(sdk, now) {
   const {items,revision} = sdk.storage.query('sessions',{filter:{slot:'active'},limit:1})
   const row = items[0]
-  if (!row) return {revision,items:[],status:'idle',asOf:iso(now)}
+  if (!row) return {revision,startRevision:revision,items:[],status:'idle',signal:'—',asOf:iso(now)}
   const {id,version,project,start,timeZone} = row
   const changed = instant(row.events[row.events.length-1].at)
   const skew = changed > now || instant(start) > now
   const status = skew ? 'clock' : paused(row) ? 'paused' : 'running'
   const seconds = elapsed(row,Math.max(now,changed))
-  const item = {id,version,project,start,timeZone,status,seconds,elapsed:duration(seconds),
+  const item = {id,version,project,start,timeZone,status,signal:skew ? "⚠" : paused(row) ? "Ⅱ" : "▶",seconds,elapsed:duration(seconds),
     asOf:iso(now),review:skew || now-changed >= 8*3600}
-  return {...item,revision,items:[item]}
+  const controls = skew ? {} : paused(row) ? {resumeId:id,stopId:id} : {pauseId:id,stopId:id}
+  return {...item,...controls,revision,items:[item]}
 }
 function label(value) {
   check(typeof value === 'string' && value.trim() && !/[\x00-\x1f\x7f]/.test(value),'Check project or tag')
@@ -142,6 +143,8 @@ function report(input,sdk,now) {
   }
   const items = Array.from(groups.values())
   const output = {from,through,timeZone,revision,seconds,elapsed:duration(seconds),overlapSeconds,items}
+  output.totals = [{from,through,timeZone,seconds,elapsed:duration(seconds),overlapSeconds}]
+  if (items.length > 500) output.partial = true
   if (input.csv && items.length) {
     const lines = items.map(r=>[r.day,timeZone,r.project,r.tags,r.seconds,r.elapsed].map(csvCell).join(','))
     output.csv = ['date,zone,project,tags,seconds,elapsed',...lines].join('\r\n')+'\r\n'
@@ -218,6 +221,7 @@ function prepare(input, sdk, now) {
   const seconds = elapsed(row,now)
   const overlap = !!row.end && !row.archived && overlaps(row,sdk,now,revision)
   const review = {project:row.project,at,start:row.start,end:row.end,elapsed:duration(seconds),seconds,overlap,revision}
+  review.indicator = overlap ? "⚠" : "✓"
   if (overlap && !input.allowOverlap) return review
   const records = [row]
   return {...review,records,proposal:{operation:'commit',input:{revision,records}}}

@@ -1,0 +1,880 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:view.tracker.name",
+  "state": {
+    "period": "week",
+    "date": "",
+    "reportZone": "",
+    "tags": "",
+    "pasttags": "",
+    "pastbreaks": "",
+    "archived": false,
+    "allow": false,
+    "offset": 0,
+    "more": false,
+    "newProject": false
+  },
+  "dataSources": [
+    {
+      "id": "timer",
+      "operation": "current",
+      "input": {}
+    },
+    {
+      "id": "records",
+      "operation": "history",
+      "input": {
+        "archived": "$state.archived",
+        "offset": "$state.offset"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "begin",
+      "name": "@l10n:begin",
+      "operation": "prepare",
+      "input": {
+        "operationId": "$new.id",
+        "revision": "$data.timer.startRevision",
+        "allowOverlap": "$state.allow",
+        "action": "start",
+        "project": "$state.project",
+        "tags": "$state.tags"
+      }
+    },
+    {
+      "id": "pause",
+      "name": "@l10n:pause",
+      "operation": "prepare",
+      "input": {
+        "operationId": "$new.id",
+        "revision": "$data.timer.revision",
+        "allowOverlap": "$state.allow",
+        "action": "pause",
+        "id": "$data.timer.pauseId",
+        "version": "$data.timer.version"
+      }
+    },
+    {
+      "id": "resume",
+      "name": "@l10n:resume",
+      "operation": "prepare",
+      "input": {
+        "operationId": "$new.id",
+        "revision": "$data.timer.revision",
+        "allowOverlap": "$state.allow",
+        "action": "resume",
+        "id": "$data.timer.resumeId",
+        "version": "$data.timer.version"
+      }
+    },
+    {
+      "id": "stop",
+      "name": "@l10n:stop",
+      "operation": "prepare",
+      "input": {
+        "operationId": "$new.id",
+        "revision": "$data.timer.revision",
+        "allowOverlap": "$state.allow",
+        "action": "stop",
+        "id": "$data.timer.stopId",
+        "version": "$data.timer.version"
+      }
+    },
+    {
+      "id": "manual",
+      "name": "@l10n:manual",
+      "operation": "prepare",
+      "input": {
+        "operationId": "$new.id",
+        "revision": "$data.timer.revision",
+        "allowOverlap": "$state.allow",
+        "action": "manual",
+        "project": "$state.pastproject",
+        "tags": "$state.pasttags",
+        "start": "$state.paststart",
+        "end": "$state.pastend",
+        "timeZone": "$state.pasttimeZone",
+        "breaks": "$state.pastbreaks"
+      }
+    },
+    {
+      "id": "correct",
+      "name": "@l10n:correct",
+      "operation": "prepare",
+      "input": {
+        "operationId": "$new.id",
+        "revision": "$data.records.revision",
+        "allowOverlap": "$state.allow",
+        "action": "correct",
+        "id": "$row.id",
+        "version": "$row.version",
+        "project": "$state.editproject",
+        "tags": "$state.edittags",
+        "start": "$state.editstart",
+        "end": "$state.editend",
+        "timeZone": "$state.edittimeZone",
+        "breaks": "$state.editbreaks"
+      }
+    },
+    {
+      "id": "archive",
+      "name": "@l10n:archive",
+      "operation": "prepare",
+      "input": {
+        "operationId": "$new.id",
+        "revision": "$data.records.revision",
+        "allowOverlap": "$state.allow",
+        "action": "archive",
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "restore",
+      "name": "@l10n:restore",
+      "operation": "prepare",
+      "input": {
+        "operationId": "$new.id",
+        "revision": "$data.records.revision",
+        "allowOverlap": "$state.allow",
+        "action": "restore",
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "confirm",
+      "name": "@l10n:confirm",
+      "operation": "commit",
+      "input": {
+        "revision": "$result.revision",
+        "records": "$result.records"
+      }
+    },
+    {
+      "id": "lookup",
+      "name": "@l10n:lookup",
+      "operation": "lookup",
+      "input": {
+        "ids": [
+          "$row.id"
+        ]
+      }
+    },
+    {
+      "id": "report",
+      "name": "@l10n:report",
+      "operation": "report",
+      "input": {
+        "period": "$state.period",
+        "date": "$state.date",
+        "timeZone": "$state.reportZone",
+        "csv": false
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "source": "timer",
+          "title": "@l10n:signal",
+          "fields": [
+            "signal"
+          ]
+        },
+        {
+          "type": "stat",
+          "source": "timer",
+          "title": "@l10n:elapsed",
+          "fields": [
+            "elapsed"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "source": "timer",
+      "title": "@l10n:project",
+      "fields": [
+        "project"
+      ]
+    },
+    {
+      "type": "text",
+      "source": "timer",
+      "fields": [
+        "asOf"
+      ],
+      "columns": {
+        "asOf": {
+          "label": "@l10n:asOf",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:explain"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:check"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "action": "pause",
+          "title": "@l10n:pause"
+        },
+        {
+          "type": "button",
+          "action": "resume",
+          "title": "@l10n:resume"
+        },
+        {
+          "type": "button",
+          "action": "stop",
+          "title": "@l10n:stop"
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "newProject",
+      "title": "@l10n:begin"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "newProject",
+      "children": [
+        {
+          "type": "input",
+          "id": "project",
+          "title": "@l10n:project",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "tags",
+          "title": "@l10n:tags"
+        },
+        {
+          "type": "button",
+          "action": "begin",
+          "title": "@l10n:begin"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:overlap"
+    },
+    {
+      "type": "toggle",
+      "id": "allow",
+      "title": "@l10n:allow"
+    },
+    {
+      "type": "toggle",
+      "id": "more",
+      "title": "@l10n:manual"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "more",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:timeHelp"
+        },
+        {
+          "type": "input",
+          "id": "pastproject",
+          "title": "@l10n:project",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "pasttags",
+          "title": "@l10n:tags",
+          "required": false
+        },
+        {
+          "type": "input",
+          "id": "paststart",
+          "title": "@l10n:start",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "pastend",
+          "title": "@l10n:end",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "pasttimeZone",
+          "title": "@l10n:zoneHelp",
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "id": "pastbreaks",
+          "title": "@l10n:breakHelp",
+          "required": false
+        },
+        {
+          "type": "button",
+          "action": "manual",
+          "title": "@l10n:manual"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "begin",
+      "title": "@l10n:review",
+      "fields": [
+        "project",
+        "start",
+        "end",
+        "at",
+        "elapsed",
+        "indicator"
+      ],
+      "columns": {
+        "project": {
+          "label": "@l10n:project"
+        },
+        "start": {
+          "label": "@l10n:start"
+        },
+        "end": {
+          "label": "@l10n:end"
+        },
+        "at": {
+          "label": "@l10n:at"
+        },
+        "elapsed": {
+          "label": "@l10n:elapsed"
+        },
+        "indicator": {
+          "label": "@l10n:indicator"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "pause",
+      "title": "@l10n:review",
+      "fields": [
+        "project",
+        "start",
+        "end",
+        "at",
+        "elapsed",
+        "indicator"
+      ],
+      "columns": {
+        "project": {
+          "label": "@l10n:project"
+        },
+        "start": {
+          "label": "@l10n:start"
+        },
+        "end": {
+          "label": "@l10n:end"
+        },
+        "at": {
+          "label": "@l10n:at"
+        },
+        "elapsed": {
+          "label": "@l10n:elapsed"
+        },
+        "indicator": {
+          "label": "@l10n:indicator"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "resume",
+      "title": "@l10n:review",
+      "fields": [
+        "project",
+        "start",
+        "end",
+        "at",
+        "elapsed",
+        "indicator"
+      ],
+      "columns": {
+        "project": {
+          "label": "@l10n:project"
+        },
+        "start": {
+          "label": "@l10n:start"
+        },
+        "end": {
+          "label": "@l10n:end"
+        },
+        "at": {
+          "label": "@l10n:at"
+        },
+        "elapsed": {
+          "label": "@l10n:elapsed"
+        },
+        "indicator": {
+          "label": "@l10n:indicator"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "stop",
+      "title": "@l10n:review",
+      "fields": [
+        "project",
+        "start",
+        "end",
+        "at",
+        "elapsed",
+        "indicator"
+      ],
+      "columns": {
+        "project": {
+          "label": "@l10n:project"
+        },
+        "start": {
+          "label": "@l10n:start"
+        },
+        "end": {
+          "label": "@l10n:end"
+        },
+        "at": {
+          "label": "@l10n:at"
+        },
+        "elapsed": {
+          "label": "@l10n:elapsed"
+        },
+        "indicator": {
+          "label": "@l10n:indicator"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "manual",
+      "title": "@l10n:review",
+      "fields": [
+        "project",
+        "start",
+        "end",
+        "at",
+        "elapsed",
+        "indicator"
+      ],
+      "columns": {
+        "project": {
+          "label": "@l10n:project"
+        },
+        "start": {
+          "label": "@l10n:start"
+        },
+        "end": {
+          "label": "@l10n:end"
+        },
+        "at": {
+          "label": "@l10n:at"
+        },
+        "elapsed": {
+          "label": "@l10n:elapsed"
+        },
+        "indicator": {
+          "label": "@l10n:indicator"
+        }
+      }
+    },
+    {
+      "type": "button",
+      "action": "confirm",
+      "title": "@l10n:confirm"
+    },
+    {
+      "type": "toggle",
+      "id": "archived",
+      "title": "@l10n:archived"
+    },
+    {
+      "type": "number",
+      "id": "offset",
+      "title": "@l10n:offset",
+      "integer": true
+    },
+    {
+      "type": "table",
+      "title": "@l10n:history",
+      "source": "records",
+      "fields": [
+        "project",
+        "tags",
+        "start",
+        "end",
+        "timeZone",
+        "breaks"
+      ],
+      "columns": {
+        "project": {
+          "label": "@l10n:project"
+        },
+        "tags": {
+          "label": "@l10n:tags"
+        },
+        "start": {
+          "label": "@l10n:start"
+        },
+        "end": {
+          "label": "@l10n:end"
+        },
+        "timeZone": {
+          "label": "@l10n:timeZone",
+          "detail": true
+        },
+        "breaks": {
+          "label": "@l10n:breaks",
+          "detail": true
+        }
+      },
+      "reference": [
+        "project",
+        "start",
+        "end"
+      ],
+      "children": [
+        {
+          "type": "button",
+          "action": "lookup",
+          "title": "@l10n:lookup"
+        },
+        {
+          "type": "result",
+          "action": "lookup",
+          "title": "@l10n:lookup",
+          "fields": [
+            "project",
+            "start",
+            "end",
+            "version",
+            "lastOperation"
+          ],
+          "columns": {
+            "project": {
+              "label": "@l10n:project"
+            },
+            "start": {
+              "label": "@l10n:start"
+            },
+            "end": {
+              "label": "@l10n:end"
+            },
+            "version": {
+              "label": "@l10n:version"
+            },
+            "lastOperation": {
+              "label": "@l10n:lastOperation"
+            }
+          },
+          "itemsKey": "items"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:timeHelp"
+        },
+        {
+          "type": "input",
+          "id": "editproject",
+          "title": "@l10n:project",
+          "initialField": "project",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "edittags",
+          "title": "@l10n:tags",
+          "initialField": "tags",
+          "required": false
+        },
+        {
+          "type": "input",
+          "id": "editstart",
+          "title": "@l10n:start",
+          "initialField": "start",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "editend",
+          "title": "@l10n:end",
+          "initialField": "end",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "edittimeZone",
+          "title": "@l10n:zoneHelp",
+          "initialField": "timeZone",
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "id": "editbreaks",
+          "title": "@l10n:breakHelp",
+          "initialField": "breaks",
+          "required": false
+        },
+        {
+          "type": "button",
+          "action": "correct",
+          "title": "@l10n:correct"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "archive",
+              "title": "@l10n:archive"
+            },
+            {
+              "type": "button",
+              "action": "restore",
+              "title": "@l10n:restore"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "correct",
+          "title": "@l10n:review",
+          "fields": [
+            "project",
+            "start",
+            "end",
+            "at",
+            "elapsed",
+            "indicator"
+          ],
+          "columns": {
+            "project": {
+              "label": "@l10n:project"
+            },
+            "start": {
+              "label": "@l10n:start"
+            },
+            "end": {
+              "label": "@l10n:end"
+            },
+            "at": {
+              "label": "@l10n:at"
+            },
+            "elapsed": {
+              "label": "@l10n:elapsed"
+            },
+            "indicator": {
+              "label": "@l10n:indicator"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "archive",
+          "title": "@l10n:review",
+          "fields": [
+            "project",
+            "start",
+            "end",
+            "at",
+            "elapsed",
+            "indicator"
+          ],
+          "columns": {
+            "project": {
+              "label": "@l10n:project"
+            },
+            "start": {
+              "label": "@l10n:start"
+            },
+            "end": {
+              "label": "@l10n:end"
+            },
+            "at": {
+              "label": "@l10n:at"
+            },
+            "elapsed": {
+              "label": "@l10n:elapsed"
+            },
+            "indicator": {
+              "label": "@l10n:indicator"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "restore",
+          "title": "@l10n:review",
+          "fields": [
+            "project",
+            "start",
+            "end",
+            "at",
+            "elapsed",
+            "indicator"
+          ],
+          "columns": {
+            "project": {
+              "label": "@l10n:project"
+            },
+            "start": {
+              "label": "@l10n:start"
+            },
+            "end": {
+              "label": "@l10n:end"
+            },
+            "at": {
+              "label": "@l10n:at"
+            },
+            "elapsed": {
+              "label": "@l10n:elapsed"
+            },
+            "indicator": {
+              "label": "@l10n:indicator"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "confirm",
+          "title": "@l10n:confirm"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:report",
+      "children": [
+        {
+          "type": "segmented",
+          "id": "period",
+          "title": "@l10n:period",
+          "options": [
+            "week",
+            "month"
+          ],
+          "optionLabels": [
+            "@l10n:week",
+            "@l10n:month"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "date",
+          "title": "@l10n:date"
+        },
+        {
+          "type": "input",
+          "id": "reportZone",
+          "title": "@l10n:reportZone"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:reportHelp"
+        },
+        {
+          "type": "button",
+          "action": "report",
+          "title": "@l10n:report"
+        },
+        {
+          "type": "result",
+          "action": "report",
+          "title": "@l10n:totals",
+          "fields": [
+            "from",
+            "through",
+            "timeZone",
+            "elapsed",
+            "seconds",
+            "overlapSeconds"
+          ],
+          "columns": {
+            "from": {
+              "label": "@l10n:from"
+            },
+            "through": {
+              "label": "@l10n:through"
+            },
+            "timeZone": {
+              "label": "@l10n:timeZone"
+            },
+            "elapsed": {
+              "label": "@l10n:elapsed"
+            },
+            "seconds": {
+              "label": "@l10n:seconds"
+            },
+            "overlapSeconds": {
+              "label": "@l10n:overlapSeconds"
+            }
+          },
+          "itemsKey": "totals"
+        },
+        {
+          "type": "result",
+          "action": "report",
+          "title": "@l10n:days",
+          "fields": [
+            "day",
+            "project",
+            "tags",
+            "elapsed",
+            "seconds"
+          ],
+          "columns": {
+            "day": {
+              "label": "@l10n:day"
+            },
+            "project": {
+              "label": "@l10n:project"
+            },
+            "tags": {
+              "label": "@l10n:tags"
+            },
+            "elapsed": {
+              "label": "@l10n:elapsed"
+            },
+            "seconds": {
+              "label": "@l10n:seconds"
+            }
+          },
+          "itemsKey": "items"
+        },
+        {
+          "type": "navigation",
+          "target": "export",
+          "title": "@l10n:view.export.name"
+        }
+      ]
+    }
+  ]
+}

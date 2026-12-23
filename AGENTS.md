@@ -17,3 +17,9 @@ or perform I/O. Use a disposable host to verify the ZIP, binding, revocation,
 removal and retention. Back up and validate a separate copy before changing
 the schema. Document rollback. Keep development assets outside component/.
 Production installation always goes through the official signed catalog.
+
+Use presentation 4. Keep English complete and zh-Hans aligned in component/locales.
+Exercise all views and the widget with test/preview.json in empty, normal,
+error and denied states. Confirm input changes invalidate approvals. File and
+format host v1 operations are exclusive to the export view. Never add a
+runtime script dependency, file path, account or arbitrary command.

@@ -7,9 +7,48 @@
   "description": "Time projects with a single shared timer, tags and recorded breaks.",
   "license": "MIT",
   "connectors": [
-    {"id":"tracker","name":"Time Tracker","entry":"connector/tracker.json"}
+    {
+      "id": "tracker",
+      "name": "Time Tracker",
+      "entry": "connector/tracker.json"
+    }
   ],
   "skills": [
-    {"id":"tracker","name":"Track time","entry":"skills/tracker/SKILL.md","requires":["connector:tracker"]}
+    {
+      "id": "tracker",
+      "name": "Track time",
+      "entry": "skills/tracker/SKILL.md",
+      "requires": [
+        "connector:tracker"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "tracker",
+      "name": "Time Tracker",
+      "entry": "views/tracker.json",
+      "requires": [
+        "connector:tracker"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "Export hours",
+      "entry": "views/export.json",
+      "requires": [
+        "connector:tracker"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "current",
+      "name": "Current timer",
+      "entry": "widgets/current.json",
+      "requires": [
+        "connector:tracker"
+      ]
+    }
   ]
 }

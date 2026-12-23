@@ -1,0 +1,37 @@
+{
+  "timer": {
+    "signal": "▶",
+    "status": "running",
+    "project": "Design · Studio",
+    "elapsed": "01:14:36",
+    "asOf": "2026-01-03T14:14:36Z",
+    "version": 1,
+    "id": "ed990243-579e-4073-b623-62a37a438daf",
+    "revision": 2
+  },
+  "records": {
+    "revision": 2,
+    "items": [
+      {
+        "id": "ed990243-579e-4073-b623-62a37a438daf",
+        "version": 1,
+        "project": "Design · Studio",
+        "tags": "sketch",
+        "start": "2026-01-03T13:00:00Z",
+        "end": "",
+        "timeZone": "UTC",
+        "breaks": ""
+      },
+      {
+        "id": "77355a04-9af7-4457-beaa-da9ec896dd33",
+        "version": 1,
+        "project": "Workshop",
+        "tags": "notes",
+        "start": "2026-01-01T23:50:00Z",
+        "end": "2026-01-02T00:10:00Z",
+        "timeZone": "UTC",
+        "breaks": "2026-01-01T23:55:00Z / 2026-01-02T00:05:00Z"
+      }
+    ]
+  }
+}
