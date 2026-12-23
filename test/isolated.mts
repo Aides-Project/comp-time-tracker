@@ -146,6 +146,18 @@ try {
   assert.equal((await api('page',surface(widget))).page.target,'tracker')
   assert.equal((await api('page',surface(exp))).page.presentationVersion,4)
   assert.equal((await snap()).status,'idle')
+  async function restart(signal:'SIGKILL'|'SIGTERM') {
+    // Only ever terminate the disposable child started by this test.
+    child.kill(signal)
+    await stopped
+    child=spawn(resolve(executable),['serve'],{env,cwd:dir,stdio:'ignore'})
+    stopped=once(child,'exit').catch(()=>[])
+    for(let attempt=0;;attempt++){
+      assert(child.exitCode===null&&attempt<100)
+      if(await call('health').then(v=>v.status==='ok',()=>false)) break
+      await delay(100)
+    }
+  }
   const project='Project 20'
   const start=await prep('start',0,{project,tags:'Test'})
   assert.equal((await approve(await wait(start),false)).status,'denied')
@@ -171,20 +183,20 @@ try {
   console.log('PASS paired devices, one success and one conflict')
   const loser=winner.id===first.records[0].id?second:first
   await denied(wait({...loser,revision:1}).then(id=>approve(id)))
+  await restart('SIGKILL')
+  const reopened=await snap(widget)
+  assert.equal(reopened.id,winner.id)
+  assert.equal(reopened.status,'running')
+  assert.equal(reopened.version,1)
+  assert.equal(reopened.revision,1)
+  assert(reopened.seconds>=winner.seconds)
+  console.log('PASS forced termination and running timer recovery without heartbeats')
   const pause=await prep('pause',1,{id:winner.id,version:1})
   const paused=await commit(pause)
   assert.equal(paused.pauses.length,1)
   const before=await snap(widget)
   assert.equal(before.status,'paused')
-  child.kill('SIGTERM')
-  await stopped
-  child=spawn(resolve(executable),['serve'],{env,cwd:dir,stdio:'ignore'})
-  stopped=once(child,'exit').catch(()=>[])
-  for(let attempt=0;;attempt++){
-    assert(child.exitCode===null&&attempt<100)
-    if(await call('health').then(v=>v.status==='ok',()=>false)) break
-    await delay(100)
-  }
+  await restart('SIGTERM')
   token=peer
   const restored=await snap()
   assert.equal(restored.id,before.id)
