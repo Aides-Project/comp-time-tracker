@@ -1,12 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "time-tracker",
+  "name": "Time Tracker",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
+  "description": "Time projects with a single shared timer, tags and recorded breaks.",
   "license": "MIT",
+  "connectors": [
+    {"id":"tracker","name":"Time Tracker","entry":"connector/tracker.json"}
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {"id":"tracker","name":"Track time","entry":"skills/tracker/SKILL.md","requires":["connector:tracker"]}
   ]
 }

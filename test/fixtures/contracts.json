@@ -1,0 +1,347 @@
+[
+  {
+    "connector": "tracker",
+    "operation": "sessions",
+    "caller": "view",
+    "input": {
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "view",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "view",
+    "input": {
+      "action": "stop"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "lookup",
+    "caller": "view",
+    "input": {
+      "ids": [
+        "ed990243-579e-4073-b623-62a37a438daf"
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "view",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0,
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "view",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "revision": 1,
+      "records": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "sessions",
+    "caller": "agent",
+    "input": {
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "agent",
+    "input": {
+      "action": "stop"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "lookup",
+    "caller": "agent",
+    "input": {
+      "ids": [
+        "ed990243-579e-4073-b623-62a37a438daf"
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "agent",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0,
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "agent",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "revision": 1,
+      "records": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "sessions",
+    "caller": "widget",
+    "input": {
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "widget",
+    "input": {
+      "action": "stop"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "lookup",
+    "caller": "widget",
+    "input": {
+      "ids": [
+        "ed990243-579e-4073-b623-62a37a438daf"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "widget",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0,
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "widget",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "commit",
+    "caller": "widget",
+    "input": {
+      "revision": 1,
+      "records": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "sessions",
+    "caller": "automation",
+    "input": {
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "automation",
+    "input": {
+      "action": "stop"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "lookup",
+    "caller": "automation",
+    "input": {
+      "ids": [
+        "ed990243-579e-4073-b623-62a37a438daf"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "automation",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0,
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "automation",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "commit",
+    "caller": "automation",
+    "input": {
+      "revision": 1,
+      "records": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "sessions",
+    "caller": "script",
+    "input": {
+      "limit": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "current",
+    "caller": "script",
+    "input": {
+      "action": "stop"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "lookup",
+    "caller": "script",
+    "input": {
+      "ids": [
+        "ed990243-579e-4073-b623-62a37a438daf"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "script",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0,
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "prepare",
+    "caller": "script",
+    "input": {
+      "action": "start",
+      "project": "Studio",
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "commit",
+    "caller": "script",
+    "input": {
+      "revision": 1,
+      "records": []
+    },
+    "expect": "deny"
+  }
+]

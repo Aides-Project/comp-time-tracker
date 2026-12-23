@@ -1,0 +1,809 @@
+{
+  "datasets": [
+    {
+      "id": "tracker",
+      "name": "Time library",
+      "version": 1,
+      "collections": [
+        {
+          "id": "sessions",
+          "unique": [
+            "id",
+            "slot",
+            "lastOperation"
+          ],
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "slot": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 36
+              },
+              "project": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "tags": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 200
+              },
+              "start": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "end": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 25
+              },
+              "timeZone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "pauses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "end": {
+                      "type": "string",
+                      "minLength": 0,
+                      "maxLength": 25
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 100
+              },
+              "lastOperation": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "events": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "start",
+                        "pause",
+                        "resume",
+                        "stop"
+                      ]
+                    },
+                    "operationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "operationId",
+                    "at"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 256
+              }
+            },
+            "required": [
+              "id",
+              "slot",
+              "project",
+              "tags",
+              "start",
+              "end",
+              "timeZone",
+              "pauses",
+              "lastOperation",
+              "events"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "sessions",
+      "name": "Read scoped time records",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "filter": {
+            "type": "object"
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0,
+            "maxItems": 12
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 80
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "sort": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "descending": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "script"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "collection": "sessions",
+        "slot": "tracker"
+      }
+    },
+    {
+      "id": "current",
+      "name": "Current timer and elapsed time",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "status": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "elapsed": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "review": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "project": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "timeZone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "seconds": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "elapsed": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "asOf": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "review": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "project",
+                "start",
+                "timeZone",
+                "status",
+                "seconds",
+                "elapsed",
+                "asOf",
+                "review"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "revision",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/timer.js",
+        "reads": [
+          "sessions"
+        ]
+      },
+      "aliases": [
+        "当前计时",
+        "项目工时"
+      ],
+      "description": "Read the active session at host time, including paused state. Check after sleep or clock changes."
+    },
+    {
+      "id": "lookup",
+      "name": "Verify time record by ID",
+      "input": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "collection": "sessions",
+        "slot": "tracker"
+      }
+    },
+    {
+      "id": "prepare",
+      "name": "Review timer change",
+      "input": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "pause",
+              "resume",
+              "stop"
+            ]
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "tags": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "action",
+          "operationId",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "slot": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 36
+                },
+                "project": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "tags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 200
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "timeZone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "pauses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "end": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 25
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                },
+                "lastOperation": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "start",
+                          "pause",
+                          "resume",
+                          "stop"
+                        ]
+                      },
+                      "operationId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "operationId",
+                      "at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "slot",
+                "project",
+                "tags",
+                "start",
+                "end",
+                "timeZone",
+                "pauses",
+                "lastOperation",
+                "events"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "elapsed": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "proposal": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "revision",
+          "records",
+          "seconds",
+          "elapsed",
+          "project",
+          "at",
+          "proposal"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/timer.js",
+        "reads": [
+          "sessions"
+        ],
+        "proposes": "commit"
+      },
+      "aliases": [
+        "开始计时",
+        "暂停",
+        "恢复计时",
+        "停止计时"
+      ],
+      "description": "Use current first. Start requires project. Pause, resume and stop require observed id and version. Use a fresh UUID per action. Review before approval."
+    },
+    {
+      "id": "commit",
+      "name": "Approve one reviewed time record",
+      "input": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "slot": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 36
+                },
+                "project": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "tags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 200
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "timeZone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "pauses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "end": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 25
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                },
+                "lastOperation": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "start",
+                          "pause",
+                          "resume",
+                          "stop"
+                        ]
+                      },
+                      "operationId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "operationId",
+                      "at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "slot",
+                "project",
+                "tags",
+                "start",
+                "end",
+                "timeZone",
+                "pauses",
+                "lastOperation",
+                "events"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object"
+      },
+      "effects": [
+        "create",
+        "update"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "collection": "sessions",
+        "slot": "tracker"
+      },
+      "description": "Only apply the unchanged proposal from prepare. Verify using lookup."
+    }
+  ]
+}
