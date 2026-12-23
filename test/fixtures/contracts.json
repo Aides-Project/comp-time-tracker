@@ -60,6 +60,99 @@
   },
   {
     "connector": "tracker",
+    "operation": "history",
+    "caller": "view",
+    "input": {
+      "archived": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "view",
+    "input": {
+      "period": "month",
+      "timeZone": "Europe/London"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "view",
+    "input": {
+      "period": "year"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "check",
+    "caller": "view",
+    "input": {
+      "action": "manual",
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf",
+      "revision": 1,
+      "project": "Demo",
+      "start": "2026-03-03T06:00:00Z",
+      "end": "2026-03-03T07:00:00Z"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "destination",
+    "caller": "view",
+    "input": {
+      "limit": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "stage",
+    "caller": "view",
+    "input": {
+      "name": "demo.csv",
+      "params": {
+        "text": "day,seconds\n2026-03-03,3600",
+        "format": "csv"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "name": "demo.csv",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "handle": {
+        "name": "demo.csv",
+        "size": 26,
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "mediaType": "text/csv",
+        "kind": "staged"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "name": "demo.csv",
+      "directory": "/tmp",
+      "handle": "arbitrary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
     "operation": "commit",
     "caller": "view",
     "input": {
@@ -129,6 +222,99 @@
   },
   {
     "connector": "tracker",
+    "operation": "history",
+    "caller": "agent",
+    "input": {
+      "archived": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "agent",
+    "input": {
+      "period": "month",
+      "timeZone": "Europe/London"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "agent",
+    "input": {
+      "period": "year"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "check",
+    "caller": "agent",
+    "input": {
+      "action": "manual",
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf",
+      "revision": 1,
+      "project": "Demo",
+      "start": "2026-03-03T06:00:00Z",
+      "end": "2026-03-03T07:00:00Z"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "tracker",
+    "operation": "destination",
+    "caller": "agent",
+    "input": {
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "demo.csv",
+      "params": {
+        "text": "day,seconds\n2026-03-03,3600",
+        "format": "csv"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "name": "demo.csv",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "handle": {
+        "name": "demo.csv",
+        "size": 26,
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "mediaType": "text/csv",
+        "kind": "staged"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "name": "demo.csv",
+      "directory": "/tmp",
+      "handle": "arbitrary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
     "operation": "commit",
     "caller": "agent",
     "input": {
@@ -198,6 +384,99 @@
   },
   {
     "connector": "tracker",
+    "operation": "history",
+    "caller": "widget",
+    "input": {
+      "archived": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "widget",
+    "input": {
+      "period": "month",
+      "timeZone": "Europe/London"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "widget",
+    "input": {
+      "period": "year"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "check",
+    "caller": "widget",
+    "input": {
+      "action": "manual",
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf",
+      "revision": 1,
+      "project": "Demo",
+      "start": "2026-03-03T06:00:00Z",
+      "end": "2026-03-03T07:00:00Z"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "destination",
+    "caller": "widget",
+    "input": {
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "stage",
+    "caller": "widget",
+    "input": {
+      "name": "demo.csv",
+      "params": {
+        "text": "day,seconds\n2026-03-03,3600",
+        "format": "csv"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "widget",
+    "input": {
+      "name": "demo.csv",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "handle": {
+        "name": "demo.csv",
+        "size": 26,
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "mediaType": "text/csv",
+        "kind": "staged"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "widget",
+    "input": {
+      "name": "demo.csv",
+      "directory": "/tmp",
+      "handle": "arbitrary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
     "operation": "commit",
     "caller": "widget",
     "input": {
@@ -267,6 +546,99 @@
   },
   {
     "connector": "tracker",
+    "operation": "history",
+    "caller": "automation",
+    "input": {
+      "archived": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "automation",
+    "input": {
+      "period": "month",
+      "timeZone": "Europe/London"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "automation",
+    "input": {
+      "period": "year"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "check",
+    "caller": "automation",
+    "input": {
+      "action": "manual",
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf",
+      "revision": 1,
+      "project": "Demo",
+      "start": "2026-03-03T06:00:00Z",
+      "end": "2026-03-03T07:00:00Z"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "destination",
+    "caller": "automation",
+    "input": {
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "stage",
+    "caller": "automation",
+    "input": {
+      "name": "demo.csv",
+      "params": {
+        "text": "day,seconds\n2026-03-03,3600",
+        "format": "csv"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "automation",
+    "input": {
+      "name": "demo.csv",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "handle": {
+        "name": "demo.csv",
+        "size": 26,
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "mediaType": "text/csv",
+        "kind": "staged"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "automation",
+    "input": {
+      "name": "demo.csv",
+      "directory": "/tmp",
+      "handle": "arbitrary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
     "operation": "commit",
     "caller": "automation",
     "input": {
@@ -331,6 +703,99 @@
       "action": "start",
       "project": "Studio",
       "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "history",
+    "caller": "script",
+    "input": {
+      "archived": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "script",
+    "input": {
+      "period": "month",
+      "timeZone": "Europe/London"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "report",
+    "caller": "script",
+    "input": {
+      "period": "year"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "check",
+    "caller": "script",
+    "input": {
+      "action": "manual",
+      "operationId": "ed990243-579e-4073-b623-62a37a438daf",
+      "revision": 1,
+      "project": "Demo",
+      "start": "2026-03-03T06:00:00Z",
+      "end": "2026-03-03T07:00:00Z"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "destination",
+    "caller": "script",
+    "input": {
+      "limit": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "stage",
+    "caller": "script",
+    "input": {
+      "name": "demo.csv",
+      "params": {
+        "text": "day,seconds\n2026-03-03,3600",
+        "format": "csv"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "script",
+    "input": {
+      "name": "demo.csv",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "handle": {
+        "name": "demo.csv",
+        "size": 26,
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "mediaType": "text/csv",
+        "kind": "staged"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "tracker",
+    "operation": "save",
+    "caller": "script",
+    "input": {
+      "name": "demo.csv",
+      "directory": "/tmp",
+      "handle": "arbitrary"
     },
     "expect": "deny"
   },

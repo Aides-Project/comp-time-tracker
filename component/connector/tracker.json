@@ -1,4 +1,10 @@
 {
+  "resources": [
+    {
+      "id": "destination",
+      "type": "directory"
+    }
+  ],
   "datasets": [
     {
       "id": "tracker",
@@ -15,6 +21,9 @@
           "schema": {
             "type": "object",
             "properties": {
+              "archived": {
+                "type": "boolean"
+              },
               "id": {
                 "type": "string",
                 "format": "uuid"
@@ -87,7 +96,11 @@
                         "start",
                         "pause",
                         "resume",
-                        "stop"
+                        "stop",
+                        "manual",
+                        "correct",
+                        "archive",
+                        "restore"
                       ]
                     },
                     "operationId": {
@@ -111,6 +124,7 @@
               }
             },
             "required": [
+              "archived",
               "id",
               "slot",
               "project",
@@ -420,7 +434,11 @@
               "start",
               "pause",
               "resume",
-              "stop"
+              "stop",
+              "manual",
+              "correct",
+              "archive",
+              "restore"
             ]
           },
           "operationId": {
@@ -450,6 +468,27 @@
             "type": "string",
             "minLength": 0,
             "maxLength": 200
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "breaks": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 6000
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "allowOverlap": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -472,6 +511,9 @@
             "items": {
               "type": "object",
               "properties": {
+                "archived": {
+                  "type": "boolean"
+                },
                 "id": {
                   "type": "string",
                   "format": "uuid"
@@ -544,7 +586,11 @@
                           "start",
                           "pause",
                           "resume",
-                          "stop"
+                          "stop",
+                          "manual",
+                          "correct",
+                          "archive",
+                          "restore"
                         ]
                       },
                       "operationId": {
@@ -573,6 +619,7 @@
                 }
               },
               "required": [
+                "archived",
                 "id",
                 "slot",
                 "project",
@@ -608,18 +655,31 @@
             "type": "string",
             "format": "date-time"
           },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "overlap": {
+            "type": "boolean"
+          },
           "proposal": {
             "type": "object"
           }
         },
         "required": [
           "revision",
-          "records",
-          "seconds",
-          "elapsed",
           "project",
           "at",
-          "proposal"
+          "elapsed",
+          "seconds",
+          "overlap",
+          "start",
+          "end"
         ],
         "additionalProperties": false
       },
@@ -644,7 +704,7 @@
         "恢复计时",
         "停止计时"
       ],
-      "description": "Use current first. Start requires project. Pause, resume and stop require observed id and version. Use a fresh UUID per action. Review before approval."
+      "description": "Use current first. Start requires project. Pause, resume and stop require observed id and version. Manual or correct needs project, tags, ISO start and end, zone and every break. Check overlaps before asking for approval. Use a new UUID each time."
     },
     {
       "id": "commit",
@@ -662,6 +722,9 @@
             "items": {
               "type": "object",
               "properties": {
+                "archived": {
+                  "type": "boolean"
+                },
                 "id": {
                   "type": "string",
                   "format": "uuid"
@@ -734,7 +797,11 @@
                           "start",
                           "pause",
                           "resume",
-                          "stop"
+                          "stop",
+                          "manual",
+                          "correct",
+                          "archive",
+                          "restore"
                         ]
                       },
                       "operationId": {
@@ -763,6 +830,7 @@
                 }
               },
               "required": [
+                "archived",
                 "id",
                 "slot",
                 "project",
@@ -804,6 +872,875 @@
         "slot": "tracker"
       },
       "description": "Only apply the unchanged proposal from prepare. Verify using lookup."
+    },
+    {
+      "id": "check",
+      "name": "Check a time entry for overlap before review",
+      "input": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "start",
+              "pause",
+              "resume",
+              "stop",
+              "manual",
+              "correct",
+              "archive",
+              "restore"
+            ]
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "tags": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "breaks": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 6000
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "allowOverlap": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action",
+          "operationId",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "archived": {
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "slot": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 36
+                },
+                "project": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "tags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 200
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 25
+                },
+                "timeZone": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "pauses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "end": {
+                        "type": "string",
+                        "minLength": 0,
+                        "maxLength": 25
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 100
+                },
+                "lastOperation": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "start",
+                          "pause",
+                          "resume",
+                          "stop",
+                          "manual",
+                          "correct",
+                          "archive",
+                          "restore"
+                        ]
+                      },
+                      "operationId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "at": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "operationId",
+                      "at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 256
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "archived",
+                "id",
+                "slot",
+                "project",
+                "tags",
+                "start",
+                "end",
+                "timeZone",
+                "pauses",
+                "lastOperation",
+                "events"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "elapsed": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "overlap": {
+            "type": "boolean"
+          },
+          "proposal": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "revision",
+          "project",
+          "at",
+          "elapsed",
+          "seconds",
+          "overlap",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/timer.js",
+        "reads": [
+          "sessions"
+        ]
+      },
+      "aliases": [
+        "开始计时",
+        "暂停",
+        "恢复计时",
+        "停止计时"
+      ],
+      "description": "Dry run a historical entry or correction first. If overlap is true, ask the user before allowing overlap in prepare."
+    },
+    {
+      "id": "history",
+      "name": "Time records and archived entries",
+      "input": {
+        "type": "object",
+        "properties": {
+          "archived": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "archived"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "timeZone": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "project": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "tags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 200
+                },
+                "breaks": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 6000
+                },
+                "lastOperation": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "start",
+                "end",
+                "timeZone",
+                "project",
+                "tags",
+                "breaks",
+                "lastOperation"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "items",
+          "revision",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/timer.js",
+        "reads": [
+          "sessions"
+        ]
+      },
+      "description": "Read up to 20 sessions by start time descending. Include offset for another page. Archive is separate."
+    },
+    {
+      "id": "report",
+      "name": "Weekly or monthly time report",
+      "input": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "week",
+              "month"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "csv": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "period"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "through": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "elapsed": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 80
+          },
+          "overlapSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "project": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "tags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 200
+                },
+                "seconds": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "elapsed": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "day",
+                "project",
+                "tags",
+                "seconds",
+                "elapsed"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          },
+          "csv": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100000
+          }
+        },
+        "required": [
+          "from",
+          "through",
+          "timeZone",
+          "revision",
+          "seconds",
+          "elapsed",
+          "overlapSeconds",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/timer.js",
+        "reads": [
+          "sessions"
+        ]
+      },
+      "description": "Closed sessions only. Pass a date YYYY-MM-DD and an IANA timeZone or default to the current day and zone. Weeks start Monday. Overlap is counted once.",
+      "aliases": [
+        "周报",
+        "按月工时",
+        "工时统计"
+      ]
+    },
+    {
+      "id": "destination",
+      "name": "Resolve the selected output folder",
+      "input": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "more",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "list"
+      },
+      "resources": [
+        "destination"
+      ]
+    },
+    {
+      "id": "stage",
+      "name": "Prepare a CSV copy",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "csv"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000
+              }
+            },
+            "required": [
+              "format",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object"
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "mediaType": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 255
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              }
+            },
+            "required": [
+              "handle",
+              "name",
+              "size",
+              "mediaType",
+              "digest",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "format",
+        "action": "transform",
+        "profile": {
+          "id": "data"
+        }
+      },
+      "resources": [
+        "destination"
+      ]
+    },
+    {
+      "id": "save",
+      "name": "Save a new CSV without replacing existing files",
+      "input": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "handle": {
+            "type": "object",
+            "properties": {
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "mediaType": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 255
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              }
+            },
+            "required": [
+              "handle",
+              "name",
+              "size",
+              "mediaType",
+              "digest",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "directory",
+          "name",
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 80
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "create"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "create"
+      },
+      "resources": [
+        "destination"
+      ]
     }
   ]
 }

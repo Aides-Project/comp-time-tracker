@@ -46,3 +46,31 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 Install test archives only in an isolated debug workspace. Production requires
 the signed official catalog. Keep both workflow pins synchronized. Publishing
 requires separate approval.
+
+## Corrections, reporting and export
+
+Supply explicit instants such as `2026-11-01T01:30:00-04:00`. For each break
+use one line with start, slash and end. All stored instants are UTC. The
+session zone records context, while the report zone determines day boundaries.
+Correcting an entry replaces its start, end, project, tags and breaks. Use this
+to reconcile an incorrect clock after checking actual times. Archive and restore
+preserve closed records. When work intersects another interval review the
+conflict first, including before restoring. Fees are never inferred.
+
+Reports cover closed, unarchived sessions in a Monday–Sunday week or calendar
+month. Pauses are excluded. Overlap goes to the earlier working segment, with
+session ID as tie-breaker. CSV rows contain date, zone, project, tags, seconds
+and duration. Sum seconds for the total. A leading apostrophe protects formula
+prefixes. Export needs a separate output-only folder grant. Inspect the report,
+stage a CSV with the data processor, approve creating a new file and compare
+the returned digest. If unavailable use the raw dataset backup. Never
+overwrite, retry an uncertain write, or treat a failed export as a saved copy.
+
+For the offline QuickJS runtime, `python3 tools/zones.py` embeds IANA transition
+data from a reviewed macOS tzdata installation. Test with the committed table.
+Refresh when rules change. Use report periods in 2001–2039. The table includes
+2000 and 2040 for boundary handling. Each session supports 100 breaks and 256
+events. Split long sessions before reaching these limits. The report scans up
+to 600 overlapping records including adjacent days and exports up to 100,000
+characters. Choose a shorter period for dense libraries. No truncated total is
+returned on overflow.
