@@ -1,33 +1,114 @@
 # Time Tracker
 
-Time one project per selected Area library in Aides 0.8.0 or later. Enable
-Time Tracker in the Area, create or select a dedicated time library and
-bind the tracker connector and Skill to it. Grant scoped dataset reads,
-review and commit only as needed. No account, network, screen observation,
-input monitoring or background writer is needed.
+## Overview
 
-Ask “Start timing Sketch, tagged client” and review the snapshot. Pause for
-breaks, resume or stop, then read the session back. Always check time after
-sleep or a clock change. No activity is inferred. Elapsed time is a snapshot
-of host elapsed seconds less breaks. The preview time becomes the recorded
-instant upon approval. Discard stale previews and prepare again. Reconcile
-uncertain receipts by ID before trying again. A conflict needs a fresh read.
-Revoking access or disabling the Area blocks further actions. A running record
-remains open. Stop it before disconnecting if appropriate.
+Use Time Tracker in Aides to log project hours, record breaks and check how
+much time you spent on each project. Everyone using the same time library
+shares one timer. Pausing it keeps the timer reserved for that project.
 
-## Storage and recovery
+## Features
 
-Dataset tracker v1 holds project, tags, UTC instants, starting zone, intervals,
-operation IDs and versions. Only the unique active slot denotes an open timer.
-A paused timer still owns it. Writes require the current revision and edits also
-require an observed record version. Uninstalling retains the dataset. Use
-Aides data management to export a private JSON backup or inspect the raw CSV.
-Restore into a separate library before replacing any binding. This first
-schema has no older release to migrate. For future upgrades back up and test
-a separate copy, check IDs, versions, unique active slot and durations and
-keep the old library for rollback. Never write newer data using an older schema.
+- Start, pause, resume and stop a tagged session in the **Time Tracker** view
+  or with the **Track time** Skill. The read-only **Current timer** widget
+  opens the view and can refresh its snapshot once a minute while visible.
+- Add past work, correct a session or archive and restore closed sessions.
+  Refresh **History** to apply the archive and paging filters.
+- Review daily totals by project and tags for a Monday–Sunday week or a
+  calendar month. Reports include closed, unarchived sessions and exclude
+  breaks. They count overlapping time once, giving priority to the earlier
+  working segment and breaking ties by session ID.
+- Save a report as a new CSV file in **Export hours**. Reports measure time
+  only. You decide what to bill.
 
-## Verify
+## Getting started
+
+1. Install Time Tracker from the official signed catalog in Aides. Enable it
+   in an Area and create or choose a dedicated time library.
+2. Connect **Time Tracker** to that library. Use the same connector for the
+   timer view, the Skill and any widget you add.
+3. Open **Start timer**, enter a project and optionally add comma-separated
+   tags. Review the proposed time and choose **Submit for approval**.
+4. Refresh before each change. Pause for breaks, resume and then stop.
+   Open **History** and choose **Verify stored record** to check the result.
+
+The host samples its clock when you preview a live change. Approval records
+that instant. Discard stale previews and start again. Elapsed time is a
+snapshot of host time minus recorded breaks. Check for missed breaks after
+sleep, a restart or a clock change. Time Tracker never infers work from
+activity. If another client changed the record, refresh it. If delivery is
+uncertain, check the receipt and the stored operation ID before trying again.
+
+## Examples
+
+**Track a project in Chat.** Ask “Start timing Sketch, tagged client” and
+review the proposed start. If you start at 09:00, pause at 09:20, resume at
+09:30 and stop at 10:00 on the same morning, the session totals 50 minutes.
+
+**Correct a session.** Enter the project, tags, time zone, start, end and
+all breaks again. A correction replaces those fields. Use timestamps with
+seconds and an explicit UTC offset, such as `2026-11-01T01:30:00-04:00`.
+Enter one break per line, for example
+`2026-11-01T01:35:00-04:00 / 2026-11-01T01:40:00-04:00`. Check any overlap
+before accepting a correction or restoring an archived session.
+
+**Export a week.** In **Export hours**, choose **Week**, enter `2026-01-02`,
+select `Asia/Shanghai` and enter a new name such as `sketch-week.csv`. The
+report zone determines day boundaries. Select **Show report**, check the
+totals, then choose **Prepare CSV** and approve **Save new CSV**. Compare the
+returned SHA-256 digest with the preview. Changing the form invalidates the
+preview. Never overwrite a file or retry an uncertain save. If the processor
+is unavailable, check host support or use a private dataset backup.
+
+Each CSV row contains date, zone, project, tags, seconds and elapsed time.
+Sum the seconds column for the total. A leading apostrophe protects cells
+that could otherwise be interpreted as formulas.
+
+## Requirements
+
+Use Aides 0.8.0 or later. Tracking requires no separate account or network
+service. The optional export view needs a host with file v1, format v1 and
+the data processor.
+
+Use report periods in 2001–2039. Split long sessions before reaching 100
+breaks or 256 events. Reports scan up to 600 matching records, including
+adjacent days. Exports support up to 100,000 characters. If a report exceeds
+these limits, choose a shorter period. The scan stops on overflow instead
+of returning an incomplete total.
+
+## Permissions
+
+Grant read access to the selected dataset for snapshots, history, reports
+and previews. Review and approve changes before granting a write. Revoking
+access or disabling the Area blocks further actions and leaves an open
+timer open. Stop it first if appropriate. Uninstalling retains the dataset.
+
+CSV export needs a separate output folder on the host. Select only the
+destination in the connector and restrict access to trusted clients.
+No input folder, screen observation, input monitoring or background writer
+is needed. A history reference shared in Chat includes the project and
+start and end times. Share it only when those fields are safe to disclose.
+
+## Development
+
+### Storage and recovery
+
+The tracker v1 dataset stores projects, tags, UTC instants, starting zones,
+intervals, operation IDs and versions. Only the unique active slot identifies
+an open timer. Writes require the current revision and edits also need the
+observed record version.
+
+Use Aides data management to export a private JSON backup or inspect the
+raw CSV. Restore into a separate library before replacing a binding. This
+first schema has no older release to migrate. For upgrades, test a separate
+copy and check IDs, versions, the unique active slot and durations. Keep
+the old library for rollback. Never write newer data with an older schema.
+
+For the offline QuickJS runtime, `python3 tools/zones.py` embeds IANA
+transitions from a reviewed macOS tzdata installation. The table includes
+2000 and 2040 for boundary handling. Test with the committed table and
+refresh it when rules change.
+
+### Verification
 
 Use Node.js 24.12+ and set AIDES_COMPONENT_CLI to the absolute path of a
 compatible components checkout's cli/index.mts. See [AGENTS.md](AGENTS.md).
@@ -47,51 +128,6 @@ Install test archives only in an isolated debug workspace. Production requires
 the signed official catalog. Keep both workflow pins synchronized. Publishing
 requires separate approval.
 
-## Corrections, reporting and export
-
-Supply explicit instants such as `2026-11-01T01:30:00-04:00`. For each break
-use one line with start, slash and end. All stored instants are UTC. The
-session zone records context, while the report zone determines day boundaries.
-Correcting an entry replaces its start, end, project, tags and breaks. Use this
-to reconcile an incorrect clock after checking actual times. Archive and restore
-preserve closed records. When work intersects another interval review the
-conflict first, including before restoring. Fees are never inferred.
-
-Reports cover closed, unarchived sessions in a Monday–Sunday week or calendar
-month. Pauses are excluded. Overlap goes to the earlier working segment, with
-session ID as tie-breaker. CSV rows contain date, zone, project, tags, seconds
-and duration. Sum seconds for the total. A leading apostrophe protects formula
-prefixes. Export needs a separate output-only folder grant. Inspect the report,
-stage a CSV with the data processor, approve creating a new file and compare
-the returned digest. If unavailable use the raw dataset backup. Never
-overwrite, retry an uncertain write, or treat a failed export as a saved copy.
-
-For the offline QuickJS runtime, `python3 tools/zones.py` embeds IANA transition
-data from a reviewed macOS tzdata installation. Test with the committed table.
-Refresh when rules change. Use report periods in 2001–2039. The table includes
-2000 and 2040 for boundary handling. Each session supports 100 breaks and 256
-events. Split long sessions before reaching these limits. The report scans up
-to 600 overlapping records including adjacent days and exports up to 100,000
-characters. Choose a shorter period for dense libraries. No truncated total is
-returned on overflow.
-
-## Native controls
-
-Bind the timer view and optional Current timer widget to the same connector.
-The widget shows a host snapshot and opens the matching timer view. It can
-refresh while visible once per minute. Open the start form, enter the project,
-preview and submit for approval. The host clock is sampled on preview. Refresh
-before another change. Use history to verify a stored change or prepare a
-correction. A Chat reference includes only project and endpoints. Avoid sharing
-it if those fields are sensitive. Archive and paging filters apply on refresh.
-
-The optional Export hours view needs file v1 and format v1 with the data
-processor. Use the same connector with only an output directory selected on
-the host. Restrict export access to trusted clients. No input directory is
-needed. Select period, date, zone and a new .csv file name before preview.
-Changing the form invalidates prior results. If the processor is unavailable,
-stop and check support before attempting another export.
-
 For an opt-in integration check, set AIDES_DEBUG_SERVER to a disposable debug
 AidesServer executable alongside AidesComponentRunner and AidesFormatRunner.
 Use the tools checkout above. The test starts its own isolated loopback host
@@ -105,3 +141,16 @@ For an explicit negative test on an older host without the data processor, set
 EXPECT_UNAVAILABLE_DATA=1. Review the printed limitation. The normal test
 requires successful creation and independent CSV verification. Use
 test/preview.json for offline desktop previews in both languages.
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) and [development
+checklist](AGENTS.md). Include a synthetic regression test, permission and
+compatibility changes and the verified ZIP digest. Keep archives out of Git
+and record user-visible changes in the [changelog](CHANGELOG.md). Official
+GitHub Releases document versions for readers and subscribers. Install
+only through the signed Aides catalog.
+
+## License
+
+[MIT](LICENSE). Keep the copyright and permission notice in copies.
