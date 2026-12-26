@@ -1,0 +1,316 @@
+[
+  {
+    "connector": "toggl",
+    "operation": "current",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "source": "Toggl Track · 42 · 7-8",
+      "name": "Studio",
+      "status": "other"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "summary",
+    "caller": "agent",
+    "input": {
+      "from": "2026-05-01T00:00:00Z",
+      "until": "2026-05-02T00:00:00Z"
+    },
+    "expect": "accept",
+    "output": {
+      "from": "2026-05-01T00:00:00Z",
+      "until": "2026-05-02T00:00:00Z",
+      "source": "Toggl Track · 42 · 7-8",
+      "closed": 1,
+      "seconds": 7200,
+      "unfinished": 1,
+      "basis": "startInclusiveEndExclusive"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "from": "2026-05-01T00:00:00Z",
+      "until": "2026-05-02T00:00:00Z"
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "id": "88",
+          "workspace": "7",
+          "project": "8",
+          "start": "2026-05-01T23:00:00Z",
+          "stop": "2026-05-02T01:00:00Z",
+          "seconds": 7200,
+          "description": "Review",
+          "tags": "S"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "history",
+    "caller": "view",
+    "input": {
+      "from": "2026-05-01T00:00:00Z",
+      "until": "2026-05-02T00:00:00Z"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "Toggl Track · 42 · 7-8",
+      "name": "Studio",
+      "items": []
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "open",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "id": "7-8",
+      "link": "https://track.toggl.com/timer"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "review",
+    "caller": "view",
+    "input": {
+      "title": "Review",
+      "start": "2026-05-01T23:00:00Z",
+      "stop": "2026-05-02T01:00:00Z",
+      "tags": "S",
+      "mode": "manual"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "Toggl Track · 42 · 7-8",
+      "name": "Studio",
+      "entry": "",
+      "mode": "manual",
+      "nextTitle": "Review",
+      "nextStart": "2026-05-01T23:00:00Z",
+      "nextStop": "2026-05-02T01:00:00Z",
+      "nextTags": "S",
+      "manualPin": "aac5f813-dc9b-4ff5-8d7d-a84f92e8f0a5"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "manual",
+    "caller": "view",
+    "input": {
+      "title": "Review",
+      "start": "2026-05-01T23:00:00Z",
+      "stop": "2026-05-02T01:00:00Z",
+      "tags": "S",
+      "pin": "aac5f813-dc9b-4ff5-8d7d-a84f92e8f0a5"
+    },
+    "expect": "accept",
+    "output": {
+      "id": "88",
+      "workspace": "7",
+      "project": "8",
+      "start": "2026-05-01T23:00:00Z",
+      "stop": "2026-05-02T01:00:00Z",
+      "seconds": 7200,
+      "description": "Review",
+      "tags": "S",
+      "source": "Toggl Track · 42 · 7-8",
+      "version": "2026-05-02T01:00:01.123456Z"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "current",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "current",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "open",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "history",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "history",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "summary",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "compare",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "review",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "review",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "start",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "start",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "manual",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "manual",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "stop",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "stop",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "edit",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "endpoint": "untrusted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "summary",
+    "caller": "agent",
+    "input": {
+      "from": "2026-05-01T00:00:00Z",
+      "until": "2026-05-02T00:00:00Z",
+      "project": "9"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "summary",
+    "caller": "agent",
+    "input": {
+      "from": "2026-05-01T00:00:00Z",
+      "until": "2026-05-02T00:00:00Z"
+    },
+    "expect": "deny",
+    "output": {
+      "from": "2026-05-01T00:00:00Z",
+      "until": "2026-05-02T00:00:00Z",
+      "source": "Toggl Track · 42 · 7-8",
+      "closed": 1,
+      "seconds": 7200,
+      "unfinished": 1,
+      "basis": "startInclusiveEndExclusive",
+      "description": "private"
+    }
+  }
+]

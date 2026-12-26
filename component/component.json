@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "time-tracker",
   "name": "Time Tracker",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "minAidesVersion": "0.8.3",
   "description": "Time projects with a single shared timer, tags and recorded breaks.",
   "license": "MIT",
@@ -11,6 +11,11 @@
       "id": "tracker",
       "name": "Time Tracker",
       "entry": "connector/tracker.json"
+    },
+    {
+      "id": "toggl",
+      "name": "Toggl Track",
+      "entry": "connector/toggl.json"
     }
   ],
   "skills": [
@@ -20,6 +25,21 @@
       "entry": "skills/tracker/SKILL.md",
       "requires": [
         "connector:tracker"
+      ]
+    },
+    {
+      "id": "toggl",
+      "name": "Summarize Toggl hours",
+      "entry": "skills/toggl/SKILL.md",
+      "requires": [
+        "connector:toggl"
+      ],
+      "aliases": [
+        "汇总 Toggl 工时"
+      ],
+      "examples": [
+        "How many hours did I log in this Toggl project last week?",
+        "上周这个 Toggl 项目用了几小时？"
       ]
     }
   ],

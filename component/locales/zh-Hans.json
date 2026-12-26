@@ -73,5 +73,8 @@
   "ui.status.running": "计时中",
   "ui.status.paused": "已暂停",
   "ui.status.clock": "请核对主机时钟",
-  "closedElapsed": "已结束记录的合计时长"
+  "closedElapsed": "已结束记录的合计时长",
+  "connector.toggl.name": "Toggl Track",
+  "skill.toggl.name": "汇总 Toggl 工时",
+  "connector.toggl.resourceHint": "填写一组工作区 ID 和项目 ID，例如 123-456。仅查看未分配项目的记录时填写 123-0。可从 Toggl 项目网址或已授权的工作区和项目列表查 ID。"
 }

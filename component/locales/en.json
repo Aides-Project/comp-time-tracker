@@ -73,5 +73,8 @@
   "ui.status.running": "Running",
   "ui.status.paused": "Paused",
   "ui.status.clock": "Check host clock",
-  "closedElapsed": "Recorded time in closed sessions"
+  "closedElapsed": "Recorded time in closed sessions",
+  "connector.toggl.name": "Toggl Track",
+  "skill.toggl.name": "Summarize Toggl hours",
+  "connector.toggl.resourceHint": "Enter one workspace ID and project ID, e.g. 123-456. Use 123-0 for unassigned entries only. Check your Toggl project URL or authorized workspace and project lists."
 }
