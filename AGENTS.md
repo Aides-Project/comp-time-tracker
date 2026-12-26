@@ -25,3 +25,11 @@ Exercise all views and the widget with test/preview.json in empty, normal,
 error and denied states. Confirm input changes invalidate approvals. File and
 format host v1 operations are exclusive to the export view. Never add a
 runtime script dependency, file path, account or arbitrary command.
+
+For 1.2 use service v1 with ecosystemServices v2 and the matching development
+CLI. Keep public workflow pins unchanged until a compatible version ships.
+Maintain the original tracker schema, local widget and closed report rules.
+The optional toggl connector supports explicit native actions. Only summary
+is available to the local model. Never join remote and local totals. Keep
+approval pins, credentials, network access and readback in the trusted host.
+Run test/fixtures/contracts-toggl.json and the two-archive upgrade test.
