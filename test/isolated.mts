@@ -71,7 +71,7 @@ try {
   assert(token)
   const area=randomUUID().toUpperCase()
   await call('areas',{name:'Disposable area',icon:'book',id:area})
-  const api=(action:string,fields={})=>call('components/manage',{action,...(['install','catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{file:1,format:1,service:1,ecosystemServices:2,chatSummary:1}}:{}),...fields})
+  const api=(action:string,fields={})=>call('components/manage',{action,...(['install','connect','rotateAccount','disconnect','catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{file:1,format:1,service:1,account:1,ecosystemServices:2,chatSummary:1}}:{}),...fields})
   const catalog=()=>api('catalog',{area})
   const edit=async(action:string,fields:object)=>api(action,{revision:(await catalog()).revision,...fields})
   const {workspaceID,installations}=await catalog()
@@ -341,6 +341,30 @@ try {
   await denied(request(page,'current',{},true))
   page.version=(await catalog()).bindings.find((b:any)=>b.id===page.id).version
   assert.equal((await snap()).revision,9)
+  // Only the local workspace receives this randomly generated test credential.
+  // No service operations are invoked. Loading the page must not poll Track.
+  const credentials={workspaceID,installation,entry:'toggl',declaration:'toggl',method:'token',
+    origin:'https://api.track.toggl.com',name:'Fixture',subject:'42',scopes:['entries.read'],secret:randomUUID()}
+  token=peer
+  await denied(edit('connect',{...credentials,subject:'invalid'}))
+  const {connection}=await edit('connect',credentials)
+  assert(connection)
+  const source={connection,resources:['7-8']}
+  await denied(edit('bind',{binding:{...source,area,installation,kind:'connector',entry:'toggl',enabled:true,operations:['start']}}))
+  const online=await bind('connector','toggl',{...source,operations:['current','history','summary','open','compare']})
+  const remote=await bind('view','toggl',{connector:online.id})
+  token=owner
+  const metadata=await api('page',surface(remote))
+  assert.equal(metadata.page.presentationVersion,4)
+  assert.equal(metadata.page.dataSources.length,0)
+  assert(!JSON.stringify(metadata).includes(credentials.secret))
+  await edit('rotateAccount',{workspaceID,connection,secret:randomUUID(),scopes:['entries.read']})
+  await denied(api('page',surface(remote)))
+  token=peer
+  await edit('disconnect',{workspaceID,connection})
+  token=owner
+  assert.equal((await snap()).revision,9)
+  console.log('PASS paired synthetic Track registration, scope refusal, native page, rotation and disconnection preserve local data')
   await edit('remove',{binding:connector.id})
   await denied(request(page,'current',{},true))
   await edit('leave',{area,workspaceID,installation,generation})
