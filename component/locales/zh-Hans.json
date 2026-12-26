@@ -64,5 +64,14 @@
   "stage": "生成 CSV 预览",
   "save": "另存 CSV",
   "filename": "以 .csv 结尾的新文件名",
-  "saveHelp": "请先在连接器中选择输出目录。生成报告前填写新文件名，保存后核对摘要。"
+  "saveHelp": "请先在连接器中选择输出目录。生成报告前填写新文件名，保存后核对摘要。",
+  "field.project": "项目",
+  "field.status": "计时状态",
+  "field.elapsed": "快照时推算的时长",
+  "field.review": "需要核对时钟和暂停记录",
+  "ui.status.idle": "当前没有计时",
+  "ui.status.running": "计时中",
+  "ui.status.paused": "已暂停",
+  "ui.status.clock": "请核对主机时钟",
+  "closedElapsed": "已结束记录的合计时长"
 }

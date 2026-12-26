@@ -1,7 +1,9 @@
 # Developing Time Tracker
 
 Read the manifest, connector, Skill, README, changelog and tests first. Use the
-pinned components specifications/v1, SDK and schemas. Require Aides 0.8.0+.
+pinned components specifications/v1, SDK and schemas. Require Aides 0.8.3+ with chatSummary v1.
+Keep Chat summaries read-only on tracker. Use only the current snapshot and
+closed totals. Keep CSV, record IDs, tags and approval inputs off cards.
 Keep both workflows on one verified full commit. Run the README checks from a
 clean checkout with synthetic inputs. Never publish or access personal data
 during tests.

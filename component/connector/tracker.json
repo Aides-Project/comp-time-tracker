@@ -261,8 +261,12 @@
           },
           "status": {
             "type": "string",
-            "minLength": 0,
-            "maxLength": 80
+            "enum": [
+              "idle",
+              "running",
+              "paused",
+              "clock"
+            ]
           },
           "signal": {
             "type": "string",
@@ -338,8 +342,12 @@
                 },
                 "status": {
                   "type": "string",
-                  "minLength": 0,
-                  "maxLength": 80
+                  "enum": [
+                    "idle",
+                    "running",
+                    "paused",
+                    "clock"
+                  ]
                 },
                 "signal": {
                   "type": "string",
@@ -1474,7 +1482,7 @@
               ],
               "additionalProperties": false
             },
-            "minItems": 0,
+            "minItems": 1,
             "maxItems": 1
           },
           "partial": {
@@ -1494,7 +1502,8 @@
           "seconds",
           "elapsed",
           "overlapSeconds",
-          "items"
+          "items",
+          "totals"
         ],
         "additionalProperties": false
       },

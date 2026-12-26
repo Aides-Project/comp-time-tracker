@@ -828,7 +828,7 @@
               "label": "@l10n:timeZone"
             },
             "elapsed": {
-              "label": "@l10n:elapsed"
+              "label": "@l10n:closedElapsed"
             },
             "seconds": {
               "label": "@l10n:seconds"
@@ -874,6 +874,34 @@
           "target": "export",
           "title": "@l10n:view.export.name"
         }
+      ]
+    }
+  ],
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "tracker",
+      "operation": "current",
+      "layout": "text",
+      "fields": [
+        "status",
+        "project",
+        "elapsed",
+        "asOf",
+        "review"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "tracker",
+      "operation": "report",
+      "layout": "table",
+      "fields": [
+        "totals.from",
+        "totals.through",
+        "totals.timeZone",
+        "totals.elapsed",
+        "totals.overlapSeconds"
       ]
     }
   ]

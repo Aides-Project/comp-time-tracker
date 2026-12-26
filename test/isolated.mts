@@ -65,7 +65,7 @@ try {
   assert(token)
   const area=randomUUID().toUpperCase()
   await call('areas',{name:'Disposable area',icon:'book',id:area})
-  const api=(action:string,fields={})=>call('components/manage',{action,...(['catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{file:1,format:1}}:{}),...fields})
+  const api=(action:string,fields={})=>call('components/manage',{action,...(['catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{file:1,format:1,chatSummary:1}}:{}),...fields})
   const catalog=()=>api('catalog',{area})
   const edit=async(action:string,fields:object)=>api(action,{revision:(await catalog()).revision,...fields})
   const {workspaceID,installations}=await catalog()
@@ -113,7 +113,7 @@ try {
   const peer=(await call('pair',{name:'Synthetic peer',code:code2})).token
   assert(peer&&peer!==owner)
   const surface=(s:any)=>({area,binding:s.id,version:s.version,presentationVersion:4})
-  const request=(s:any,operation:string,input:any={},readOnly=false,requestID=randomUUID())=>api('invoke',{...surface(s),operation,input,readOnly,requestID,timeZone:'UTC'})
+  const request=(s:any,operation:string,input:any={},readOnly=false,requestID=randomUUID().toUpperCase())=>api('invoke',{...surface(s),operation,input,readOnly,requestID,timeZone:'UTC'})
   const read=async(s:any,op:string,args:any={},automatic=false)=>{
     const result=await request(s,op,args,automatic)
     assert.equal(result.status,'ok',op+' '+JSON.stringify(result).slice(0,180))
@@ -143,6 +143,8 @@ try {
   }
   const pageResult=await api('page',surface(page))
   assert.equal(pageResult.page.presentationVersion,4)
+  await denied(api('page',{...surface(page),hostCapabilities:{file:1,format:1}}))
+  console.log('PASS legacy client without chatSummary cannot load the new tracker')
   assert.equal((await api('page',surface(widget))).page.target,'tracker')
   assert.equal((await api('page',surface(exp))).page.presentationVersion,4)
   assert.equal((await snap()).status,'idle')
@@ -274,7 +276,7 @@ try {
     console.log('LIMIT host data processor unavailable, no write')
   }
   const offers=await api('invoke',{...surface(page),operation:'history',input:{archived:false},source:'records',
-    readOnly:true,requestID:randomUUID(),timeZone:'UTC'})
+    readOnly:true,requestID:randomUUID().toUpperCase(),timeZone:'UTC'})
   assert.equal(offers.recordOffers.length,3)
   assert.deepEqual(offers.recordOffers[0].fields,['project','start','end'])
   assert(!offers.recordOffers.some((r:any)=>r.preview.includes('lastOperation')))

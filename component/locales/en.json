@@ -64,5 +64,14 @@
   "stage": "Prepare CSV",
   "save": "Save new CSV",
   "filename": "New file name ending in .csv",
-  "saveHelp": "Choose an output folder in the connector first. Enter a new file name before running the report. Confirm the digest after saving."
+  "saveHelp": "Choose an output folder in the connector first. Enter a new file name before running the report. Confirm the digest after saving.",
+  "field.project": "Project",
+  "field.status": "Timer",
+  "field.elapsed": "Estimated time at snapshot",
+  "field.review": "Check clock and breaks",
+  "ui.status.idle": "No active timer",
+  "ui.status.running": "Running",
+  "ui.status.paused": "Paused",
+  "ui.status.clock": "Check host clock",
+  "closedElapsed": "Recorded time in closed sessions"
 }

@@ -17,6 +17,8 @@ shares one timer. Pausing it keeps the timer reserved for that project.
   calendar month. Reports include closed, unarchived sessions and exclude
   breaks. They count overlapping time once, giving priority to the earlier
   working segment and breaking ties by session ID.
+- Check the timer snapshot or recorded hours for a week or month in Chat.
+  Open **Time Tracker** to review the underlying records.
 - Save a report as a new CSV file in **Export hours**. Reports measure time
   only. You decide what to bill.
 
@@ -44,6 +46,14 @@ uncertain, check the receipt and the stored operation ID before trying again.
 review the proposed start. If you start at 09:00, pause at 09:20, resume at
 09:30 and stop at 10:00 on the same morning, the session totals 50 minutes.
 
+**Check a snapshot.** Ask “How long has the timer been running?” The card
+shows the project and estimated duration as of the host snapshot, excluding
+recorded breaks. It stays fixed as time passes. Ask “How many hours did I
+record this week?” for a separate total of closed sessions, with dates, time
+zone and excluded overlap. An empty period shows zero. Opening a card never
+starts a second timer or exports a file. If the source has changed or access
+has expired, check the selected library before requesting a new read.
+
 **Correct a session.** Enter the project, tags, time zone, start, end and
 all breaks again. A correction replaces those fields. Use timestamps with
 seconds and an explicit UTC offset, such as `2026-11-01T01:30:00-04:00`.
@@ -65,8 +75,9 @@ that could otherwise be interpreted as formulas.
 
 ## Requirements
 
-Use Aides 0.8.0 or later. Tracking requires no separate account or network
-service. The optional export view needs a host with file v1, format v1 and
+Use Aides 0.8.3 or later with chatSummary v1 on the host and client.
+Tracking requires no separate account or network service.
+The optional export view needs a host with file v1, format v1 and
 the data processor.
 
 Use report periods in 2001–2039. Split long sessions before reaching 100
@@ -111,7 +122,8 @@ refresh it when rules change.
 ### Verification
 
 Use Node.js 24.12+ and set AIDES_COMPONENT_CLI to the absolute path of a
-compatible components checkout's cli/index.mts. See [AGENTS.md](AGENTS.md).
+compatible components checkout's cli/index.mts. Export the variable so
+the negative Chat declaration tests can run. See [AGENTS.md](AGENTS.md).
 
 ~~~sh
 for check in inspect validate locales test
@@ -119,6 +131,7 @@ do
   node "$AIDES_COMPONENT_CLI" "$check" component || exit 1
 done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts-chat.json
 node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256

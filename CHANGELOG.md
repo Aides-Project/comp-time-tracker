@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
+
+### Added
+
+- Check a read-only timer snapshot in Chat with its time, state and estimated
+  duration. See closed-session totals separately with the report dates, time
+  zone and excluded overlap. Both summaries support English and Simplified
+  Chinese. CSV export remains in Export hours.
+
+### Upgrade
+
+- Requires Aides 0.8.3 or later and chatSummary v1. Existing time libraries,
+  approvals and access scopes stay unchanged.
 
 ## 1.0.0
 
