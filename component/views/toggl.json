@@ -1,0 +1,850 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.toggl.name",
+  "accessibility": "@l10n:view.toggl.name",
+  "emptyState": "@l10n:tg.empty",
+  "errorState": "@l10n:tg.error",
+  "state": {
+    "entry": "",
+    "newTitle": "",
+    "newTags": "",
+    "start": "",
+    "stop": "",
+    "from": "",
+    "until": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "current",
+      "name": "@l10n:tg.current",
+      "operation": "current",
+      "input": {}
+    },
+    {
+      "id": "open",
+      "name": "@l10n:tg.open",
+      "operation": "open",
+      "input": {}
+    },
+    {
+      "id": "history",
+      "name": "@l10n:tg.history",
+      "operation": "history",
+      "input": {
+        "from": "$state.from",
+        "until": "$state.until"
+      }
+    },
+    {
+      "id": "summary",
+      "name": "@l10n:tg.summary",
+      "operation": "summary",
+      "input": {
+        "from": "$state.from",
+        "until": "$state.until"
+      }
+    },
+    {
+      "id": "compare",
+      "name": "@l10n:tg.compare",
+      "operation": "compare",
+      "input": {
+        "from": "$state.from",
+        "until": "$state.until"
+      }
+    },
+    {
+      "id": "reviewstart",
+      "name": "@l10n:tg.reviewstart",
+      "operation": "review",
+      "input": {
+        "mode": "start",
+        "title": "$state.newTitle",
+        "tags": "$state.newTags"
+      }
+    },
+    {
+      "id": "commitstart",
+      "name": "@l10n:tg.commitstart",
+      "operation": "start",
+      "input": {
+        "title": "$state.newTitle",
+        "tags": "$state.newTags",
+        "pin": "$result.startPin"
+      }
+    },
+    {
+      "id": "reviewstop",
+      "name": "@l10n:tg.reviewstop",
+      "operation": "review",
+      "input": {
+        "mode": "stop",
+        "entry": "$state.entry"
+      }
+    },
+    {
+      "id": "commitstop",
+      "name": "@l10n:tg.commitstop",
+      "operation": "stop",
+      "input": {
+        "entry": "$result.entry",
+        "pin": "$result.stopPin",
+        "version": "$result.version"
+      }
+    },
+    {
+      "id": "reviewmanual",
+      "name": "@l10n:tg.reviewmanual",
+      "operation": "review",
+      "input": {
+        "mode": "manual",
+        "title": "$state.newTitle",
+        "tags": "$state.newTags",
+        "start": "$state.start",
+        "stop": "$state.stop"
+      }
+    },
+    {
+      "id": "commitmanual",
+      "name": "@l10n:tg.commitmanual",
+      "operation": "manual",
+      "input": {
+        "title": "$state.newTitle",
+        "tags": "$state.newTags",
+        "start": "$state.start",
+        "stop": "$state.stop",
+        "pin": "$result.manualPin"
+      }
+    },
+    {
+      "id": "reviewedit",
+      "name": "@l10n:tg.reviewedit",
+      "operation": "review",
+      "input": {
+        "mode": "edit",
+        "title": "$state.newTitle",
+        "tags": "$state.newTags",
+        "start": "$state.start",
+        "stop": "$state.stop",
+        "entry": "$state.entry"
+      }
+    },
+    {
+      "id": "commitedit",
+      "name": "@l10n:tg.commitedit",
+      "operation": "edit",
+      "input": {
+        "title": "$state.newTitle",
+        "tags": "$state.newTags",
+        "start": "$state.start",
+        "stop": "$state.stop",
+        "entry": "$result.entry",
+        "pin": "$result.editPin",
+        "version": "$result.version"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:tg.binding"
+    },
+    {
+      "type": "navigation",
+      "target": "tracker",
+      "title": "@l10n:view.tracker.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tg.connect"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "action": "current",
+          "title": "@l10n:tg.current"
+        },
+        {
+          "type": "button",
+          "action": "open",
+          "title": "@l10n:tg.open"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tg.browser"
+    },
+    {
+      "type": "result",
+      "action": "open",
+      "fields": [
+        "link"
+      ],
+      "columns": {
+        "link": {
+          "label": "@l10n:tg.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "current",
+      "fields": [
+        "source",
+        "name",
+        "status",
+        "id",
+        "description",
+        "tags",
+        "start",
+        "seconds",
+        "asOf",
+        "version"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:tg.source"
+        },
+        "name": {
+          "label": "@l10n:tg.name"
+        },
+        "status": {
+          "label": "@l10n:tg.status"
+        },
+        "id": {
+          "label": "@l10n:tg.id"
+        },
+        "description": {
+          "label": "@l10n:tg.description"
+        },
+        "tags": {
+          "label": "@l10n:tg.tags"
+        },
+        "start": {
+          "label": "@l10n:tg.start"
+        },
+        "seconds": {
+          "label": "@l10n:tg.seconds"
+        },
+        "asOf": {
+          "label": "@l10n:tg.asOf"
+        },
+        "version": {
+          "label": "@l10n:tg.version"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tg.statusHelp"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tg.help"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tg.permission"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:tg.recordGroup",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tg.range"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "input",
+              "id": "from",
+              "title": "@l10n:tg.from"
+            },
+            {
+              "type": "input",
+              "id": "until",
+              "title": "@l10n:tg.until"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:tg.basis"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "history",
+              "title": "@l10n:tg.history"
+            },
+            {
+              "type": "button",
+              "action": "summary",
+              "title": "@l10n:tg.summary"
+            },
+            {
+              "type": "button",
+              "action": "compare",
+              "title": "@l10n:tg.compare"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "summary",
+          "fields": [
+            "source",
+            "from",
+            "until",
+            "closed",
+            "seconds",
+            "unfinished"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:tg.source"
+            },
+            "from": {
+              "label": "@l10n:tg.from"
+            },
+            "until": {
+              "label": "@l10n:tg.until"
+            },
+            "closed": {
+              "label": "@l10n:tg.closed"
+            },
+            "seconds": {
+              "label": "@l10n:tg.seconds"
+            },
+            "unfinished": {
+              "label": "@l10n:tg.unfinished"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "history",
+          "fields": [
+            "id",
+            "start",
+            "stop",
+            "seconds",
+            "description",
+            "tags",
+            "workspace",
+            "project",
+            "version"
+          ],
+          "columns": {
+            "id": {
+              "label": "@l10n:tg.id"
+            },
+            "start": {
+              "label": "@l10n:tg.start"
+            },
+            "stop": {
+              "label": "@l10n:tg.stop"
+            },
+            "seconds": {
+              "label": "@l10n:tg.seconds"
+            },
+            "description": {
+              "label": "@l10n:tg.description"
+            },
+            "tags": {
+              "label": "@l10n:tg.tags"
+            },
+            "workspace": {
+              "label": "@l10n:tg.workspace"
+            },
+            "project": {
+              "label": "@l10n:tg.project"
+            },
+            "version": {
+              "label": "@l10n:tg.version"
+            }
+          },
+          "itemsKey": "items"
+        },
+        {
+          "type": "result",
+          "action": "compare",
+          "fields": [
+            "id",
+            "start",
+            "stop",
+            "seconds",
+            "description",
+            "tags",
+            "workspace",
+            "project"
+          ],
+          "columns": {
+            "id": {
+              "label": "@l10n:tg.id"
+            },
+            "start": {
+              "label": "@l10n:tg.start"
+            },
+            "stop": {
+              "label": "@l10n:tg.stop"
+            },
+            "seconds": {
+              "label": "@l10n:tg.seconds"
+            },
+            "description": {
+              "label": "@l10n:tg.description"
+            },
+            "tags": {
+              "label": "@l10n:tg.tags"
+            },
+            "workspace": {
+              "label": "@l10n:tg.workspace"
+            },
+            "project": {
+              "label": "@l10n:tg.project"
+            }
+          },
+          "itemsKey": "items"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:tg.timerGroup",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tg.editHelp"
+        },
+        {
+          "type": "input",
+          "id": "entry",
+          "title": "@l10n:tg.entry"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "input",
+              "id": "newTitle",
+              "title": "@l10n:tg.newTitle"
+            },
+            {
+              "type": "input",
+              "id": "newTags",
+              "title": "@l10n:tg.newTags"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:tg.range"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "input",
+              "id": "start",
+              "title": "@l10n:tg.start"
+            },
+            {
+              "type": "input",
+              "id": "stop",
+              "title": "@l10n:tg.stop"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:tg.previewHelp"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "reviewstart",
+              "title": "@l10n:tg.reviewstart"
+            },
+            {
+              "type": "button",
+              "action": "commitstart",
+              "title": "@l10n:tg.commitstart"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "reviewstart",
+          "fields": [
+            "source",
+            "name",
+            "nextTitle",
+            "nextTags"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:tg.source"
+            },
+            "name": {
+              "label": "@l10n:tg.name"
+            },
+            "nextTitle": {
+              "label": "@l10n:tg.nextTitle"
+            },
+            "nextTags": {
+              "label": "@l10n:tg.nextTags"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "commitstart",
+          "fields": [
+            "source",
+            "id",
+            "description",
+            "tags",
+            "start",
+            "stop",
+            "seconds",
+            "version"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:tg.source"
+            },
+            "id": {
+              "label": "@l10n:tg.id"
+            },
+            "description": {
+              "label": "@l10n:tg.description"
+            },
+            "tags": {
+              "label": "@l10n:tg.tags"
+            },
+            "start": {
+              "label": "@l10n:tg.start"
+            },
+            "stop": {
+              "label": "@l10n:tg.stop"
+            },
+            "seconds": {
+              "label": "@l10n:tg.seconds"
+            },
+            "version": {
+              "label": "@l10n:tg.version"
+            }
+          },
+          "title": "@l10n:tg.receipt"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "reviewstop",
+              "title": "@l10n:tg.reviewstop"
+            },
+            {
+              "type": "button",
+              "action": "commitstop",
+              "title": "@l10n:tg.commitstop"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "reviewstop",
+          "fields": [
+            "source",
+            "name",
+            "id",
+            "version",
+            "description",
+            "tags",
+            "start",
+            "stop"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:tg.source"
+            },
+            "name": {
+              "label": "@l10n:tg.name"
+            },
+            "id": {
+              "label": "@l10n:tg.id"
+            },
+            "version": {
+              "label": "@l10n:tg.version"
+            },
+            "description": {
+              "label": "@l10n:tg.description"
+            },
+            "tags": {
+              "label": "@l10n:tg.tags"
+            },
+            "start": {
+              "label": "@l10n:tg.start"
+            },
+            "stop": {
+              "label": "@l10n:tg.stop"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "commitstop",
+          "fields": [
+            "source",
+            "id",
+            "description",
+            "tags",
+            "start",
+            "stop",
+            "seconds",
+            "version"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:tg.source"
+            },
+            "id": {
+              "label": "@l10n:tg.id"
+            },
+            "description": {
+              "label": "@l10n:tg.description"
+            },
+            "tags": {
+              "label": "@l10n:tg.tags"
+            },
+            "start": {
+              "label": "@l10n:tg.start"
+            },
+            "stop": {
+              "label": "@l10n:tg.stop"
+            },
+            "seconds": {
+              "label": "@l10n:tg.seconds"
+            },
+            "version": {
+              "label": "@l10n:tg.version"
+            }
+          },
+          "title": "@l10n:tg.receipt"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "reviewmanual",
+              "title": "@l10n:tg.reviewmanual"
+            },
+            {
+              "type": "button",
+              "action": "commitmanual",
+              "title": "@l10n:tg.commitmanual"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "reviewmanual",
+          "fields": [
+            "source",
+            "name",
+            "nextTitle",
+            "nextTags",
+            "nextStart",
+            "nextStop"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:tg.source"
+            },
+            "name": {
+              "label": "@l10n:tg.name"
+            },
+            "nextTitle": {
+              "label": "@l10n:tg.nextTitle"
+            },
+            "nextTags": {
+              "label": "@l10n:tg.nextTags"
+            },
+            "nextStart": {
+              "label": "@l10n:tg.nextStart"
+            },
+            "nextStop": {
+              "label": "@l10n:tg.nextStop"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "commitmanual",
+          "fields": [
+            "source",
+            "id",
+            "description",
+            "tags",
+            "start",
+            "stop",
+            "seconds",
+            "version"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:tg.source"
+            },
+            "id": {
+              "label": "@l10n:tg.id"
+            },
+            "description": {
+              "label": "@l10n:tg.description"
+            },
+            "tags": {
+              "label": "@l10n:tg.tags"
+            },
+            "start": {
+              "label": "@l10n:tg.start"
+            },
+            "stop": {
+              "label": "@l10n:tg.stop"
+            },
+            "seconds": {
+              "label": "@l10n:tg.seconds"
+            },
+            "version": {
+              "label": "@l10n:tg.version"
+            }
+          },
+          "title": "@l10n:tg.receipt"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "reviewedit",
+              "title": "@l10n:tg.reviewedit"
+            },
+            {
+              "type": "button",
+              "action": "commitedit",
+              "title": "@l10n:tg.commitedit"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "reviewedit",
+          "fields": [
+            "source",
+            "name",
+            "id",
+            "version",
+            "description",
+            "tags",
+            "start",
+            "stop",
+            "nextTitle",
+            "nextTags",
+            "nextStart",
+            "nextStop"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:tg.source"
+            },
+            "name": {
+              "label": "@l10n:tg.name"
+            },
+            "id": {
+              "label": "@l10n:tg.id"
+            },
+            "version": {
+              "label": "@l10n:tg.version"
+            },
+            "description": {
+              "label": "@l10n:tg.description"
+            },
+            "tags": {
+              "label": "@l10n:tg.tags"
+            },
+            "start": {
+              "label": "@l10n:tg.start"
+            },
+            "stop": {
+              "label": "@l10n:tg.stop"
+            },
+            "nextTitle": {
+              "label": "@l10n:tg.nextTitle"
+            },
+            "nextTags": {
+              "label": "@l10n:tg.nextTags"
+            },
+            "nextStart": {
+              "label": "@l10n:tg.nextStart"
+            },
+            "nextStop": {
+              "label": "@l10n:tg.nextStop"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "commitedit",
+          "fields": [
+            "source",
+            "id",
+            "description",
+            "tags",
+            "start",
+            "stop",
+            "seconds",
+            "version"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:tg.source"
+            },
+            "id": {
+              "label": "@l10n:tg.id"
+            },
+            "description": {
+              "label": "@l10n:tg.description"
+            },
+            "tags": {
+              "label": "@l10n:tg.tags"
+            },
+            "start": {
+              "label": "@l10n:tg.start"
+            },
+            "stop": {
+              "label": "@l10n:tg.stop"
+            },
+            "seconds": {
+              "label": "@l10n:tg.seconds"
+            },
+            "version": {
+              "label": "@l10n:tg.version"
+            }
+          },
+          "title": "@l10n:tg.receipt"
+        }
+      ]
+    }
+  ]
+}

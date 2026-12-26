@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+
+- Connect one optional Toggl Track project. Check the timer, start or stop an entry, add past time and review changes to descriptions, tags and closed intervals.
+- Check personal history, summarize hours with a local model and save approved closed entries as CSV.
+
+### Upgrade
+
+- Requires Aides 0.8.3 with ecosystemServices v2. Reconfirm local access when prompted. Your original library, paused timer and widget stay separate from online records.
+
 ## 1.1.0
 
 ### Added

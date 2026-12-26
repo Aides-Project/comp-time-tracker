@@ -1,0 +1,1054 @@
+{
+  "connections": [
+    {
+      "id": "toggl",
+      "origin": "https://api.track.toggl.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "project",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "current",
+      "name": "Check the Toggl timer",
+      "aliases": [
+        "查看 Toggl 当前计时器"
+      ],
+      "description": "Check the selected timer. Hide details outside this project.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "workspace": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "stop": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "name",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    },
+    {
+      "id": "open",
+      "name": "Open the Toggl timer",
+      "aliases": [
+        "打开 Toggl 计时页"
+      ],
+      "description": "Return the fixed timer link. Check the account in your browser.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "link"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    },
+    {
+      "id": "history",
+      "name": "Read Toggl history",
+      "aliases": [
+        "查看 Toggl 历史"
+      ],
+      "description": "Read up to 64 personal entries by start time. Narrow large ranges.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "until": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 25
+          },
+          "from": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 25
+          }
+        },
+        "required": [
+          "until",
+          "from"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "workspace": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "stop": {
+                  "type": "string"
+                },
+                "seconds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "workspace",
+                "project",
+                "start",
+                "stop",
+                "seconds",
+                "description",
+                "tags",
+                "version"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "name",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    },
+    {
+      "id": "summary",
+      "name": "Total Toggl hours",
+      "aliases": [
+        "汇总 Toggl 工时"
+      ],
+      "description": "Personal entries starting in [from, until) with offsets and seconds, up to 32 days. Sum full durations independently and exclude unfinished entries. Never add local totals.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "until": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 25
+          },
+          "from": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 25
+          }
+        },
+        "required": [
+          "until",
+          "from"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "until": {
+            "type": "string"
+          },
+          "closed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unfinished": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "basis": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "from",
+          "until",
+          "closed",
+          "seconds",
+          "unfinished",
+          "basis"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    },
+    {
+      "id": "compare",
+      "name": "Review closed Toggl entries for CSV",
+      "aliases": [
+        "查看已结束的 Toggl 工时并导出"
+      ],
+      "description": "List closed entries in one selected project by start. Saving requires storage consent.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "until": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 25
+          },
+          "from": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 25
+          }
+        },
+        "required": [
+          "until",
+          "from"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "workspace": {
+                  "type": "string"
+                },
+                "project": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "stop": {
+                  "type": "string"
+                },
+                "seconds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "description": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "workspace",
+                "project",
+                "start",
+                "stop",
+                "seconds",
+                "description",
+                "tags"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    },
+    {
+      "id": "review",
+      "name": "Preview a Toggl change",
+      "aliases": [
+        "预览 Toggl 变更"
+      ],
+      "description": "Check target and diff. One preview is valid for five minutes.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "start",
+              "manual",
+              "stop",
+              "edit"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "tags": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 768
+          },
+          "start": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 25
+          },
+          "stop": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 25
+          },
+          "entry": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "workspace": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "stop": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "entry": {
+            "type": "string"
+          },
+          "nextTitle": {
+            "type": "string"
+          },
+          "nextTags": {
+            "type": "string"
+          },
+          "nextStart": {
+            "type": "string"
+          },
+          "nextStop": {
+            "type": "string"
+          },
+          "startPin": {
+            "type": "string"
+          },
+          "manualPin": {
+            "type": "string"
+          },
+          "editPin": {
+            "type": "string"
+          },
+          "stopPin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "name",
+          "mode",
+          "entry",
+          "nextTitle",
+          "nextTags",
+          "nextStart",
+          "nextStop"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    },
+    {
+      "id": "start",
+      "name": "Start a Toggl timer",
+      "aliases": [
+        "开始 Toggl 计时"
+      ],
+      "description": "Start one new segment on approval only if the account is still idle.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "pin": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "tags": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 768
+          }
+        },
+        "required": [
+          "pin",
+          "title",
+          "tags"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "workspace": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "stop": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "workspace",
+          "project",
+          "start",
+          "stop",
+          "seconds",
+          "description",
+          "tags",
+          "version",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    },
+    {
+      "id": "manual",
+      "name": "Log past time in Toggl",
+      "aliases": [
+        "在 Toggl 补录工时"
+      ],
+      "description": "Add one closed entry after checking dates and duplicates.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "pin": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "tags": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 768
+          },
+          "start": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 25
+          },
+          "stop": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 25
+          }
+        },
+        "required": [
+          "pin",
+          "title",
+          "tags",
+          "start",
+          "stop"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "workspace": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "stop": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "workspace",
+          "project",
+          "start",
+          "stop",
+          "seconds",
+          "description",
+          "tags",
+          "version",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    },
+    {
+      "id": "stop",
+      "name": "Stop the Toggl timer",
+      "aliases": [
+        "停止 Toggl 计时"
+      ],
+      "description": "Stop only the reviewed live entry.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "pin": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "entry": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "pin",
+          "entry",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "workspace": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "stop": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "workspace",
+          "project",
+          "start",
+          "stop",
+          "seconds",
+          "description",
+          "tags",
+          "version",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    },
+    {
+      "id": "edit",
+      "name": "Edit one Toggl entry",
+      "aliases": [
+        "修改一条 Toggl 记录"
+      ],
+      "description": "Change only the reviewed description, tags or closed interval.",
+      "connection": "toggl",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "tags": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 768
+          },
+          "start": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 25
+          },
+          "stop": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 25
+          },
+          "entry": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "pin": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "title",
+          "tags",
+          "start",
+          "stop",
+          "entry",
+          "pin",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "workspace": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "stop": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "workspace",
+          "project",
+          "start",
+          "stop",
+          "seconds",
+          "description",
+          "tags",
+          "version",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "toggl"
+        }
+      }
+    }
+  ]
+}

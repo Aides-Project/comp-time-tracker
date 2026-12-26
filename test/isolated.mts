@@ -16,7 +16,7 @@ const moduleURL=(name:string)=>pathToFileURL(join(dirname(cli),'lib',name+'.mts'
 const {archive,sha256,unzip}=await import(moduleURL('archive'))
 const {validate}=await import(moduleURL('validator'))
 
-const [path]=process.argv.slice(2)
+const [path,oldPath]=process.argv.slice(2)
 const executable=process.env.AIDES_DEBUG_SERVER
 assert(path && executable && isAbsolute(executable),'Set AIDES_DEBUG_SERVER to an absolute debug AidesServer executable. Pass a verified ZIP.')
 function verified(path:string){
@@ -25,6 +25,12 @@ function verified(path:string){
   return {...validate(unzip(zip)),zip:zip.toString('base64')}
 }
 const current=verified(path)
+const previous=oldPath?verified(oldPath):undefined
+if(previous){
+  assert.equal(previous.manifest.id,'time-tracker')
+  assert.equal(previous.manifest.version,'1.1.0')
+  assert.deepEqual(previous.connectors[0],current.connectors[0])
+}
 assert.equal(current.manifest.id,'time-tracker')
 const dir=realpathSync(mkdtempSync(join(tmpdir(),'aides-host-')))
 const data=join(dir,'workspace')
@@ -65,12 +71,15 @@ try {
   assert(token)
   const area=randomUUID().toUpperCase()
   await call('areas',{name:'Disposable area',icon:'book',id:area})
-  const api=(action:string,fields={})=>call('components/manage',{action,...(['catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{file:1,format:1,chatSummary:1}}:{}),...fields})
+  const api=(action:string,fields={})=>call('components/manage',{action,...(['install','connect','rotateAccount','disconnect','catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{file:1,format:1,service:1,account:1,ecosystemServices:2,chatSummary:1}}:{}),...fields})
   const catalog=()=>api('catalog',{area})
   const edit=async(action:string,fields:object)=>api(action,{revision:(await catalog()).revision,...fields})
   const {workspaceID,installations}=await catalog()
   assert(workspaceID&&!installations.length)
-  const {installation,generation}=await edit('install',{zip:current.zip})
+  await assert.rejects(edit('install',{zip:current.zip,hostCapabilities:{file:1,format:1,chatSummary:1,service:1}}),/newer|400|422/)
+  assert(!(await catalog()).installations.length)
+  console.log('PASS client without ecosystemServices v2 refused before installation')
+  let {installation,generation}=await edit('install',{zip:(previous??current).zip})
   assert(installation)
   await edit('join',{area,workspaceID,installation,generation})
   assert.equal((await catalog()).bindings.length,0)
@@ -91,11 +100,11 @@ try {
   for(const f of [output,join(data,'Context')])mkdirSync(f,{recursive:true,mode:0o700})
   const c=current.connectors[0]
   // Mimic the native output picker only inside this new temporary workspace.
-  function grant(folder:string,actions:string[],resource=c.resources[0].id){
+  function grant(folder:string,actions:string[],resource=c.resources[0].id,binding?:string){
     const key=randomUUID().toUpperCase()
     const identity=execFileSync('/usr/bin/python3',['-c','import os,sys;s=os.stat(sys.argv[1]);print(f"{s.st_dev}:{s.st_ino}:{s.st_gen}")',folder],{env,cwd:dir,encoding:'utf8'}).trim()
     const pin={root:pathToFileURL(folder+'/').href,identity,size:0}
-    const record={pin,actions,resource,installation,area,entry:c.id,issued:Date.now()/1000-978307200}
+    const record={pin,actions,resource,binding,installation,area,entry:c.id,issued:Date.now()/1000-978307200}
     writeFileSync(join(data,'Context',key+'.file-grant'),JSON.stringify(record),{mode:0o600,flag:'wx'})
     return key
   }
@@ -198,6 +207,41 @@ try {
   assert.equal(paused.pauses.length,1)
   const before=await snap(widget)
   assert.equal(before.status,'paused')
+  if(previous){
+    // Unsigned debug replacements deliberately require fresh grants. Re-enable
+    // only the same local operations. Never synthesize a Toggl credential.
+    for(const batch of [current,previous,current]){
+      const replaced=await edit('install',{installation,zip:batch.zip})
+      assert.equal(replaced.installation,installation)
+      assert.notEqual(replaced.generation,generation)
+      generation=replaced.generation
+      const after=await catalog()
+      if(batch===current){
+        const source=await api('oauthProfiles',{workspaceID,installation,entry:'toggl'})
+        assert.deepEqual(source.manualScopes,['entries.read','entries.write'])
+      }
+      assert(!after.bindings.some((b:any)=>b.entry==='toggl'))
+      await denied(request(page,'current',{},true))
+      for(const [item,kind,entry,fields] of [
+        [connector,'connector','tracker',{dataset,resources:['destination'],operations:ops,fileTokens:{output:grant(output,['create'],'destination',connector.id)}}],
+        [page,'view','tracker',{connector:connector.id}],
+        [exp,'view','export',{connector:connector.id}],
+        [widget,'widget','current',{connector:connector.id}]
+      ] as const){
+        const live=(await catalog()).bindings.find((b:any)=>b.id===item.id)
+        assert(live&&!live.enabled)
+        const restored=await bind(kind,entry,{id:item.id,version:live.version,...fields})
+        assert.equal(restored.id,item.id)
+        Object.assign(item,restored)
+      }
+      const preserved=await snap(widget)
+      assert.equal(preserved.status,'paused')
+      assert.equal(preserved.id,before.id)
+      assert.equal(preserved.seconds,before.seconds)
+      assert.equal(preserved.revision,before.revision)
+      console.log('PASS reauthorized local timer, paused session preserved, no remote grants',batch.manifest.version)
+    }
+  }
   await restart('SIGTERM')
   token=peer
   const restored=await snap()
@@ -297,6 +341,30 @@ try {
   await denied(request(page,'current',{},true))
   page.version=(await catalog()).bindings.find((b:any)=>b.id===page.id).version
   assert.equal((await snap()).revision,9)
+  // Only the local workspace receives this randomly generated test credential.
+  // No service operations are invoked. Loading the page must not poll Track.
+  const credentials={workspaceID,installation,entry:'toggl',declaration:'toggl',method:'token',
+    origin:'https://api.track.toggl.com',name:'Fixture',subject:'42',scopes:['entries.read'],secret:randomUUID()}
+  token=peer
+  await denied(edit('connect',{...credentials,subject:'invalid'}))
+  const {connection}=await edit('connect',credentials)
+  assert(connection)
+  const source={connection,resources:['7-8']}
+  await denied(edit('bind',{binding:{...source,area,installation,kind:'connector',entry:'toggl',enabled:true,operations:['start']}}))
+  const online=await bind('connector','toggl',{...source,operations:['current','history','summary','open','compare']})
+  const remote=await bind('view','toggl',{connector:online.id})
+  token=owner
+  const metadata=await api('page',surface(remote))
+  assert.equal(metadata.page.presentationVersion,4)
+  assert.equal(metadata.page.dataSources.length,0)
+  assert(!JSON.stringify(metadata).includes(credentials.secret))
+  await edit('rotateAccount',{workspaceID,connection,secret:randomUUID(),scopes:['entries.read']})
+  await denied(api('page',surface(remote)))
+  token=peer
+  await edit('disconnect',{workspaceID,connection})
+  token=owner
+  assert.equal((await snap()).revision,9)
+  console.log('PASS paired synthetic Track registration, scope refusal, native page, rotation and disconnection preserve local data')
   await edit('remove',{binding:connector.id})
   await denied(request(page,'current',{},true))
   await edit('leave',{area,workspaceID,installation,generation})
