@@ -188,14 +188,13 @@ Version 1.2 retains the 1.1 tracker scripts, dataset, widget and export schema.
 Check paused timers before upgrading. Reauthorize only the intended operations
 when prompted. To roll back in an isolated debug workspace, replace the same
 installation with its verified 1.1 archive and reselect the original library.
-No remote data migration is needed. Keep prior choices disabled. For the
-candidate, use the matching local ecosystem CLI until published tools include
-the new negotiation bit. Keep public workflow pins unchanged.
+No remote data migration is needed. Keep prior choices disabled.
 
 ### Verification
 
-Use Node.js 24.12+ and set AIDES_COMPONENT_CLI to the absolute path of a
-compatible components checkout's cli/index.mts. Export the variable so
+Use Node.js 24.12+ and set AIDES_COMPONENT_CLI to the absolute path of
+`cli/index.mts` in the [pinned checkout](.github/workflows/check.yml) with
+ecosystemServices v2 support. Export the variable so
 the negative Chat declaration tests can run. See [AGENTS.md](AGENTS.md).
 
 ~~~sh
@@ -212,7 +211,7 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
 Install test archives only in an isolated debug workspace. Production requires
-the signed official catalog. Keep both workflow pins synchronized. Publishing
+the signed official catalog. Keep all four workflow references synchronized. Publishing
 requires separate approval.
 
 For an opt-in integration check, set AIDES_DEBUG_SERVER to a disposable debug
