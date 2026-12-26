@@ -4,7 +4,7 @@ Read the manifest, connector, Skill, README, changelog and tests first. Use the
 pinned components specifications/v1, SDK and schemas. Require Aides 0.8.3+ with chatSummary v1.
 Keep Chat summaries read-only on tracker. Use only the current snapshot and
 closed totals. Keep CSV, record IDs, tags and approval inputs off cards.
-Keep both workflows on one verified full commit. Run the README checks from a
+Keep the four references in check.yml, release.yml and showcase.yml on one verified full commit. Run the README checks from a
 clean checkout with synthetic inputs. Never publish or access personal data
 during tests.
 
@@ -26,8 +26,7 @@ error and denied states. Confirm input changes invalidate approvals. File and
 format host v1 operations are exclusive to the export view. Never add a
 runtime script dependency, file path, account or arbitrary command.
 
-For 1.2 use service v1 with ecosystemServices v2 and the matching development
-CLI. Keep public workflow pins unchanged until a compatible version ships.
+For 1.2 use service v1 with ecosystemServices v2 and the CLI from the pinned checkout.
 Maintain the original tracker schema, local widget and closed report rules.
 The optional toggl connector supports explicit native actions. Only summary
 is available to the local model. Never join remote and local totals. Keep
