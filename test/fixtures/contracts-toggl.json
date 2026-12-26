@@ -131,6 +131,79 @@
   },
   {
     "connector": "toggl",
+    "operation": "start",
+    "caller": "view",
+    "input": {
+      "pin": "c8128c15-d549-44e4-b751-8271657e0f29",
+      "title": "Design",
+      "tags": "focus"
+    },
+    "expect": "accept",
+    "output": {
+      "id": "89",
+      "workspace": "7",
+      "project": "8",
+      "start": "2026-05-02T09:00:00Z",
+      "stop": "",
+      "seconds": 0,
+      "description": "Design",
+      "tags": "focus",
+      "source": "Toggl Track · 42 · 7-8",
+      "version": "2026-05-02T09:00:00.120000Z"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "stop",
+    "caller": "view",
+    "input": {
+      "pin": "df815ba1-18e2-45f3-83e2-0268517d14fd",
+      "entry": "89",
+      "version": "2026-05-02T09:00:00.120000Z"
+    },
+    "expect": "accept",
+    "output": {
+      "id": "89",
+      "workspace": "7",
+      "project": "8",
+      "start": "2026-05-02T09:00:00Z",
+      "stop": "2026-05-02T09:30:00Z",
+      "seconds": 1800,
+      "description": "Design",
+      "tags": "focus",
+      "source": "Toggl Track · 42 · 7-8",
+      "version": "2026-05-02T09:30:00.420000Z"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "pin": "b1bf90f9-19a6-4291-9602-06170920ea9c",
+      "entry": "89",
+      "version": "2026-05-02T09:30:00.420000Z",
+      "title": "Design review",
+      "tags": "focus, review",
+      "start": "",
+      "stop": ""
+    },
+    "expect": "accept",
+    "output": {
+      "id": "89",
+      "workspace": "7",
+      "project": "8",
+      "start": "2026-05-02T09:00:00Z",
+      "stop": "2026-05-02T09:30:00Z",
+      "seconds": 1800,
+      "description": "Design review",
+      "tags": "focus, review",
+      "source": "Toggl Track · 42 · 7-8",
+      "version": "2026-05-02T09:32:00.510000Z"
+    }
+  },
+  {
+    "connector": "toggl",
     "operation": "current",
     "caller": "agent",
     "input": {},
@@ -222,7 +295,11 @@
     "connector": "toggl",
     "operation": "start",
     "caller": "agent",
-    "input": {},
+    "input": {
+      "pin": "c8128c15-d549-44e4-b751-8271657e0f29",
+      "title": "Design",
+      "tags": "focus"
+    },
     "expect": "deny"
   },
   {
@@ -230,6 +307,9 @@
     "operation": "start",
     "caller": "view",
     "input": {
+      "pin": "c8128c15-d549-44e4-b751-8271657e0f29",
+      "title": "Design",
+      "tags": "focus",
       "endpoint": "untrusted"
     },
     "expect": "deny"
@@ -254,7 +334,11 @@
     "connector": "toggl",
     "operation": "stop",
     "caller": "agent",
-    "input": {},
+    "input": {
+      "pin": "df815ba1-18e2-45f3-83e2-0268517d14fd",
+      "entry": "89",
+      "version": "2026-05-02T09:00:00.120000Z"
+    },
     "expect": "deny"
   },
   {
@@ -262,6 +346,9 @@
     "operation": "stop",
     "caller": "view",
     "input": {
+      "pin": "df815ba1-18e2-45f3-83e2-0268517d14fd",
+      "entry": "89",
+      "version": "2026-05-02T09:00:00.120000Z",
       "endpoint": "untrusted"
     },
     "expect": "deny"
@@ -270,7 +357,15 @@
     "connector": "toggl",
     "operation": "edit",
     "caller": "agent",
-    "input": {},
+    "input": {
+      "pin": "b1bf90f9-19a6-4291-9602-06170920ea9c",
+      "entry": "89",
+      "version": "2026-05-02T09:30:00.420000Z",
+      "title": "Design review",
+      "tags": "focus, review",
+      "start": "",
+      "stop": ""
+    },
     "expect": "deny"
   },
   {
@@ -278,6 +373,13 @@
     "operation": "edit",
     "caller": "view",
     "input": {
+      "pin": "b1bf90f9-19a6-4291-9602-06170920ea9c",
+      "entry": "89",
+      "version": "2026-05-02T09:30:00.420000Z",
+      "title": "Design review",
+      "tags": "focus, review",
+      "start": "",
+      "stop": "",
       "endpoint": "untrusted"
     },
     "expect": "deny"
@@ -311,6 +413,113 @@
       "unfinished": 1,
       "basis": "startInclusiveEndExclusive",
       "description": "private"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "start",
+    "caller": "view",
+    "input": {
+      "title": "Design",
+      "tags": "focus"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "start",
+    "caller": "view",
+    "input": {
+      "pin": "c8128c15-d549-44e4-b751-8271657e0f29",
+      "title": "Design",
+      "tags": "focus"
+    },
+    "expect": "deny",
+    "output": {
+      "id": "89",
+      "workspace": "7",
+      "project": "8",
+      "start": "2026-05-02T09:00:00Z",
+      "stop": "",
+      "seconds": -1,
+      "description": "Design",
+      "tags": "focus",
+      "source": "Toggl Track · 42 · 7-8",
+      "version": "2026-05-02T09:00:00.120000Z"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "stop",
+    "caller": "view",
+    "input": {
+      "pin": "df815ba1-18e2-45f3-83e2-0268517d14fd",
+      "entry": "89"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "stop",
+    "caller": "view",
+    "input": {
+      "pin": "df815ba1-18e2-45f3-83e2-0268517d14fd",
+      "entry": "89",
+      "version": "2026-05-02T09:00:00.120000Z"
+    },
+    "expect": "deny",
+    "output": {
+      "id": "89",
+      "workspace": "7",
+      "project": "8",
+      "start": "2026-05-02T09:00:00Z",
+      "stop": "2026-05-02T09:30:00Z",
+      "seconds": 1800,
+      "description": "Design",
+      "tags": "focus",
+      "source": "Toggl Track · 42 · 7-8"
+    }
+  },
+  {
+    "connector": "toggl",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "pin": "b1bf90f9-19a6-4291-9602-06170920ea9c",
+      "version": "2026-05-02T09:30:00.420000Z",
+      "title": "Design review",
+      "tags": "focus, review",
+      "start": "",
+      "stop": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "toggl",
+    "operation": "edit",
+    "caller": "view",
+    "input": {
+      "pin": "b1bf90f9-19a6-4291-9602-06170920ea9c",
+      "entry": "89",
+      "version": "2026-05-02T09:30:00.420000Z",
+      "title": "Design review",
+      "tags": "focus, review",
+      "start": "",
+      "stop": ""
+    },
+    "expect": "deny",
+    "output": {
+      "id": "89",
+      "workspace": "7",
+      "project": "8",
+      "start": "2026-05-02T09:00:00Z",
+      "stop": "2026-05-02T09:30:00Z",
+      "seconds": 1800,
+      "description": "Design review",
+      "tags": "focus, review",
+      "source": "Toggl Track · 42 · 7-8",
+      "version": "2026-05-02T09:32:00.510000Z",
+      "pin": "b1bf90f9-19a6-4291-9602-06170920ea9c"
     }
   }
 ]
