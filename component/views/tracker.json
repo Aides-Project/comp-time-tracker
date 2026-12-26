@@ -179,6 +179,19 @@
   ],
   "layout": [
     {
+      "type": "binding",
+      "title": "@l10n:tg.local"
+    },
+    {
+      "type": "navigation",
+      "target": "toggl",
+      "title": "@l10n:view.toggl.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tg.connect"
+    },
+    {
       "type": "row",
       "children": [
         {
