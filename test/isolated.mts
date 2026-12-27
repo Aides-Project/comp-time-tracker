@@ -29,7 +29,12 @@ const previous=oldPath?verified(oldPath):undefined
 if(previous){
   assert.equal(previous.manifest.id,'time-tracker')
   assert.equal(previous.manifest.version,'1.1.0')
-  assert.deepEqual(previous.connectors[0],current.connectors[0])
+  // Compare declarations across the directory move without modifying either archive.
+  const legacy=structuredClone(previous.connectors[0])
+  for(const op of legacy.operations) {
+    if(op.execution?.script==='connector/scripts/timer.js') op.execution.script='connectors/scripts/timer.js'
+  }
+  assert.deepEqual(legacy,current.connectors[0])
 }
 assert.equal(current.manifest.id,'time-tracker')
 const dir=realpathSync(mkdtempSync(join(tmpdir(),'aides-host-')))

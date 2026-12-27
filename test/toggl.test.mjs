@@ -3,7 +3,7 @@ import {test} from 'node:test'
 import manifest from '../component/component.json' with {type:'json'}
 import page from '../component/views/toggl.json' with {type:'json'}
 import local from '../component/views/tracker.json' with {type:'json'}
-import connector from '../component/connector/toggl.json' with {type:'json'}
+import connector from '../component/connectors/toggl.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}
 import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 

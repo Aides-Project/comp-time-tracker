@@ -28,7 +28,7 @@ for key in sorted(available_timezones() - {'Factory', 'localtime', 'posixrules'}
         values.extend((hi, offset(hi)))
     keys[key] = schedules.setdefault(tuple(values), len(schedules))
 
-target = Path('component/connector/scripts/timer.js')
+target = Path('component/connectors/scripts/timer.js')
 prefix = target.read_text().split('// BEGIN IANA')[0].rstrip()
 version = (Path(TZPATH[0]) / '+VERSION').read_text().strip()
 with target.open('w') as f:

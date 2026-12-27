@@ -120,7 +120,7 @@ file on the requesting device. Exported copies remain after disconnection.
 
 ## Requirements
 
-Use Aides 0.8.3 or later with chatSummary v1, service v1 and ecosystemServices
+Use Aides 0.8.6 or later with chatSummary v1, service v1 and ecosystemServices
 v2 on the host and client. Local tracking needs no account or network service.
 Track requires internet access, a valid account and any applicable plan.
 [API limits](https://support.toggl.com/en-us/article/api-webhook-limits-85auc8/)

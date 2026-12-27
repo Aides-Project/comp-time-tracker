@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
 import assert from 'node:assert/strict'
-export const run=runInNewContext(readFileSync(new URL('../component/connector/scripts/timer.js',import.meta.url),'utf8')+'\nmain')
+export const run=runInNewContext(readFileSync(new URL('../component/connectors/scripts/timer.js',import.meta.url),'utf8')+'\nmain')
 export function library(items=[],revision=0,timeZone='UTC') {
   const sdk={context:{timeZone},storage:{query(name,q) {
     assert.equal(name,'sessions')

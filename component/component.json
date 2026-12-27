@@ -3,19 +3,19 @@
   "id": "time-tracker",
   "name": "Time Tracker",
   "version": "1.2.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Track local projects and breaks or connect a Toggl Track project.",
   "license": "MIT",
   "connectors": [
     {
       "id": "tracker",
       "name": "Time Tracker",
-      "entry": "connector/tracker.json"
+      "entry": "connectors/tracker.json"
     },
     {
       "id": "toggl",
       "name": "Toggl Track",
-      "entry": "connector/toggl.json"
+      "entry": "connectors/toggl.json"
     }
   ],
   "skills": [

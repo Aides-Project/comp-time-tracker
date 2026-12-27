@@ -33,7 +33,7 @@
 
 ## 使用条件 {#requirements}
 
-宿主和客户端需要 Aides 0.8.3 或更高版本，并支持 chatSummary v1、service v1 与 ecosystemServices v2。本地计时无需联网或账号。本地导出需 file v1、format v1 与数据处理器。本地报表支持 2001 至 2039 年，最多扫描 600 条记录，单次导出不超过 100,000 个字符。单条计时接近 100 次休息或 256 次事件时请分段。
+宿主和客户端需要 Aides 0.8.6 或更高版本，并支持 chatSummary v1、service v1 与 ecosystemServices v2。本地计时无需联网或账号。本地导出需 file v1、format v1 与数据处理器。本地报表支持 2001 至 2039 年，最多扫描 600 条记录，单次导出不超过 100,000 个字符。单条计时接近 100 次休息或 256 次事件时请分段。
 
 联网需有效的 Toggl 账号、网络和相应套餐。核验身份、预览、回读均占用[服务配额](https://support.toggl.com/en-us/article/api-webhook-limits-85auc8/)，一次操作可能有多次请求。遇到 402 或 429 请等待额度恢复。单次查询至多 32 天，历史和导出各至多 64 条，超限请缩小范围。补录需已结束、时长为正且至多 31 天。
 

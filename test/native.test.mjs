@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {randomUUID} from 'node:crypto'
 import {library} from './harness.mjs'
-import connector from '../component/connector/tracker.json' with {type:'json'}
+import connector from '../component/connectors/tracker.json' with {type:'json'}
 import page from '../component/views/tracker.json' with {type:'json'}
 import widget from '../component/widgets/current.json' with {type:'json'}
 import exportPage from '../component/views/export.json' with {type:'json'}

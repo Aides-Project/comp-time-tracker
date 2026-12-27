@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {library} from './harness.mjs'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/tracker.json' with {type:'json'}
+import connector from '../component/connectors/tracker.json' with {type:'json'}
 import page from '../component/views/tracker.json' with {type:'json'}
 import widget from '../component/widgets/current.json' with {type:'json'}
 import exportPage from '../component/views/export.json' with {type:'json'}
@@ -16,7 +16,7 @@ import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 const [snapshot,report]=page.chat
 const operation=id=>connector.operations.find(o=>o.id===id)
 test('Only the tracker projects a snapshot and closed totals without actions, IDs, daily rows or CSV',()=>{
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   assert.deepEqual(page.chat,[
     {mode:'summary',connector:'tracker',operation:'current',layout:'text',fields:['status','project','elapsed','asOf','review']},
     {mode:'summary',connector:'tracker',operation:'report',layout:'table',
