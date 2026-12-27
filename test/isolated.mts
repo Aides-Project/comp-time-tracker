@@ -15,6 +15,7 @@ assert(cli && isAbsolute(cli))
 const moduleURL=(name:string)=>pathToFileURL(join(dirname(cli),'lib',name+'.mts')).href
 const {archive,sha256,unzip}=await import(moduleURL('archive'))
 const {validate}=await import(moduleURL('validator'))
+const {planWidgetPlacement,checkWidgetPlacement}=await import(moduleURL('isolated'))
 
 const [path,oldPath]=process.argv.slice(2)
 const executable=process.env.AIDES_DEBUG_SERVER
@@ -179,6 +180,20 @@ try {
   assert.equal(pageResult.page.presentationVersion,4)
   await denied(api('page',{...surface(page),hostCapabilities:{file:1,format:1}}))
   console.log('PASS legacy client without chatSummary cannot load the new tracker')
+  // Place only the newly bound timer. Reauthorization and upgrades must
+  // preserve its visibility without a second layout edit.
+  const board=await catalog()
+  const timer=board.bindings.find((b:any)=>b.id===widget.id)
+  assert(timer && timer.installation===installation && timer.area===area &&
+    timer.connector===connector.id && timer.version===widget.version)
+  const placement=planWidgetPlacement(board,timer,randomUUID().toUpperCase())
+  if(placement){
+    await assert.rejects(api('page',surface(widget)),/page returned 403 /)
+    await assert.rejects(request(widget,'current',{},true),/invoke returned 403 /)
+    const receipt=await api('widgetLayout',placement)
+    checkWidgetPlacement(await catalog(),placement,receipt)
+    console.log('PASS hidden timer denies page and read until verified dashboard placement')
+  }
   const liveWidget=(await api('page',surface(widget))).page
   assert.equal(liveWidget.target,'tracker')
   assert.equal(liveWidget.widgetPresentation,undefined)
