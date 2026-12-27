@@ -1,7 +1,9 @@
 # Developing Time Tracker
 
 Read the manifest, connector, Skill, README, changelog and tests first. Use the
-pinned components specifications/v1, SDK and schemas. Require Aides 0.8.6+ with chatSummary v1.
+pinned components specifications/v1, SDK and schemas. Require Aides 0.8.6+ with chatSummary v1 and widgetPresentation v1.
+Keep the three widget sizes on a single local timer. Use static bilingual
+samples only in the gallery. Keep live reads separate from previews.
 Keep Chat summaries read-only on tracker. Use only the current snapshot and
 closed totals. Keep CSV, record IDs, tags and approval inputs off cards.
 Keep the four references in check.yml, release.yml and showcase.yml on one verified full commit. Run the README checks from a

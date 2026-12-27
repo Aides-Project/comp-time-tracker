@@ -14,6 +14,8 @@ You can connect a separate Toggl Track project without importing remote records.
 - Start, pause, resume and stop a tagged session in the **Time Tracker** view
   or with the **Track time** Skill. The read-only **Current timer** widget
   opens the view and can refresh its snapshot once a minute while visible.
+  Choose small, medium (default) or large in **Edit widgets**. The gallery
+  shows a fixed example without reading your library or contacting Toggl.
 - Add past work, correct a session or archive and restore closed sessions.
   Refresh **History** to apply the archive and paging filters.
 - Review daily totals by project and tags for a Monday–Sunday week or a
@@ -120,8 +122,8 @@ file on the requesting device. Exported copies remain after disconnection.
 
 ## Requirements
 
-Use Aides 0.8.6 or later with chatSummary v1, service v1 and ecosystemServices
-v2 on the host and client. Local tracking needs no account or network service.
+Use Aides 0.8.6 or later with chatSummary v1, service v1, ecosystemServices
+v2 and widgetPresentation v1 on the host and client. Local tracking needs no account or network service.
 Track requires internet access, a valid account and any applicable plan.
 [API limits](https://support.toggl.com/en-us/article/api-webhook-limits-85auc8/)
 apply to identity, previews and readbacks too. A quota error (402) or
@@ -193,8 +195,9 @@ No remote data migration is needed. Keep prior choices disabled.
 ### Verification
 
 Use Node.js 24.12+ and set AIDES_COMPONENT_CLI to the absolute path of
-`cli/index.mts` in the [pinned checkout](.github/workflows/check.yml) with
-ecosystemServices v2 support. Export the variable so
+`cli/index.mts` from a reviewed tools checkout supporting `connectors/` and widgetPresentation
+v1. The [workflow pin](.github/workflows/check.yml) still targets older tools
+and needs updating before publication. Export the variable so
 the negative Chat declaration tests can run. See [AGENTS.md](AGENTS.md).
 
 ~~~sh

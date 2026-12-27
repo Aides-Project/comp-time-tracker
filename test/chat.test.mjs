@@ -85,7 +85,8 @@ test('CLI refuses invalid sources, external actions, refresh and unsupported cli
     const inspect=()=>JSON.parse(execFileSync(process.execPath,
       [process.env.AIDES_COMPONENT_CLI,'inspect',root,'--json'],{stdio:'pipe'}))
     const info=inspect()
-    assert.deepEqual(info.hostRequirements,{file:1,format:1,service:1,ecosystemServices:2,chatSummary:1})
+    assert.deepEqual(info.hostRequirements,{file:1,format:1,service:1,ecosystemServices:2,chatSummary:1,widgetPresentation:1})
+    assert.deepEqual(info.widgetPages,['widgets/current.json'])
     assert.deepEqual(info.chatPages,['views/tracker.json'])
     const reject=()=>assert.throws(inspect,e=>e.status===1 && !!JSON.parse(e.stderr).code)
     const save=chat=>writeFileSync(join(root,'views/tracker.json'),JSON.stringify({...page,chat}))

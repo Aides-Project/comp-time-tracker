@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Preview the local timer in three sizes with a static example. The preview
+  never reads your library or connects to Toggl.
+- Requires Aides 0.8.6 or later. The connector directory has moved to
+  `connectors/`. Existing libraries and permissions stay unchanged.
+
 ## 1.2.0
 
 ### Added

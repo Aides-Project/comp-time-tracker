@@ -35,6 +35,21 @@ test('Widget and Agent read the same timer. No widget writes, no implicit export
   assert.equal(page.dataSources.some(s=>s.operation==='destination'),false)
   assert.deepEqual(connector.datasets[0].collections[0].unique,['id','slot','lastOperation'])
 })
+test('Current timer previews show one static local session in three sizes',()=>{
+  assert.equal(widget.size,'medium')
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  for(const locale of [en,zh]){
+    const label=ref=>locale[ref.slice(6)]
+    const rows=sample.rows.map(row=>[label(row.title),label(row.value)])
+    assert.deepEqual(rows.slice(0,variants.small.maxRows),[[locale['ui.status.running'],'01:14:36']])
+    assert.deepEqual(rows.slice(1),[
+      [locale.project,locale===en?'Studio design':'工作室设计'],
+      [locale.asOf,'14:14:36 UTC']
+    ])
+  }
+})
 test('English and Simplified Chinese label every visible control',()=>{
   assert.deepEqual(Object.keys(en).sort(),Object.keys(zh).sort())
   for(const doc of [page,widget,exportPage]) {

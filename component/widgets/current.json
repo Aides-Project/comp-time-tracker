@@ -61,5 +61,35 @@
       "type": "text",
       "text": "@l10n:explain"
     }
-  ]
+  ],
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:ui.status.running",
+          "value": "@l10n:widget.current.sample.elapsed"
+        },
+        {
+          "title": "@l10n:project",
+          "value": "@l10n:widget.current.sample.project"
+        },
+        {
+          "title": "@l10n:asOf",
+          "value": "@l10n:widget.current.sample.snapshot"
+        }
+      ]
+    }
+  }
 }

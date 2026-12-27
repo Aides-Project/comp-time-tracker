@@ -22,7 +22,8 @@ assert(path && executable && isAbsolute(executable),'Set AIDES_DEBUG_SERVER to a
 function verified(path:string){
   const zip=archive(path)
   assert.equal(sha256(zip),readFileSync(path+'.sha256','utf8').trim().split(/\s+/)[0])
-  return {...validate(unzip(zip)),zip:zip.toString('base64')}
+  const files=unzip(zip)
+  return {...validate(files),files,zip:zip.toString('base64')}
 }
 const current=verified(path)
 const previous=oldPath?verified(oldPath):undefined
@@ -76,7 +77,8 @@ try {
   assert(token)
   const area=randomUUID().toUpperCase()
   await call('areas',{name:'Disposable area',icon:'book',id:area})
-  const api=(action:string,fields={})=>call('components/manage',{action,...(['install','connect','rotateAccount','disconnect','catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{file:1,format:1,service:1,account:1,ecosystemServices:2,chatSummary:1}}:{}),...fields})
+  const legacyCapabilities={file:1,format:1,service:1,account:1,ecosystemServices:2,chatSummary:1}
+  const api=(action:string,fields={})=>call('components/manage',{action,...(['install','connect','rotateAccount','disconnect','catalog','bind','invoke','approve','page'].includes(action)?{hostCapabilities:{...legacyCapabilities,widgetPresentation:1}}:{}),...fields})
   const catalog=()=>api('catalog',{area})
   const edit=async(action:string,fields:object)=>api(action,{revision:(await catalog()).revision,...fields})
   const {workspaceID,installations}=await catalog()
@@ -86,6 +88,20 @@ try {
   console.log('PASS client without ecosystemServices v2 refused before installation')
   let {installation,generation}=await edit('install',{zip:(previous??current).zip})
   assert(installation)
+  async function checkPreview(){
+    const row=(await api('catalog',{area,localeCapability:3})).installations.find((i:any)=>i.id===installation)
+    assert.equal(row.hostRequirements.widgetPresentation,1)
+    const {size,widgetPresentation}=JSON.parse(current.files.get('widgets/current.json')!.toString())
+    assert.deepEqual(row.widgetTemplates.current,{size,widgetPresentation})
+    for(const lang of ['en','zh-Hans']){
+      for(const sample of widgetPresentation.sample.rows){
+        for(const ref of [sample.title,sample.value]) assert(row.locales[lang][ref.slice(6)])
+      }
+    }
+    const legacy=await api('catalog',{area,localeCapability:3,hostCapabilities:legacyCapabilities})
+    assert.equal(legacy.installations[0].widgetTemplates,undefined)
+  }
+  if(!previous) await checkPreview()
   await edit('join',{area,workspaceID,installation,generation})
   assert.equal((await catalog()).bindings.length,0)
   async function bind(kind:string,entry:string,fields={}){
@@ -159,7 +175,9 @@ try {
   assert.equal(pageResult.page.presentationVersion,4)
   await denied(api('page',{...surface(page),hostCapabilities:{file:1,format:1}}))
   console.log('PASS legacy client without chatSummary cannot load the new tracker')
-  assert.equal((await api('page',surface(widget))).page.target,'tracker')
+  const liveWidget=(await api('page',surface(widget))).page
+  assert.equal(liveWidget.target,'tracker')
+  assert.equal(liveWidget.widgetPresentation,undefined)
   assert.equal((await api('page',surface(exp))).page.presentationVersion,4)
   assert.equal((await snap()).status,'idle')
   async function restart(signal:'SIGKILL'|'SIGTERM') {
@@ -222,6 +240,7 @@ try {
       generation=replaced.generation
       const after=await catalog()
       if(batch===current){
+        await checkPreview()
         const source=await api('oauthProfiles',{workspaceID,installation,entry:'toggl'})
         assert.deepEqual(source.manualScopes,['entries.read','entries.write'])
       }
