@@ -32,8 +32,12 @@ if(previous){
   assert.equal(previous.manifest.version,'1.1.0')
   // Compare declarations across the directory move without modifying either archive.
   const legacy=structuredClone(previous.connectors[0])
+  const timerPath=(pkg:typeof current)=>dirname(pkg.manifest.connectors[0].entry)+'/scripts/timer.js'
+  const oldTimer=timerPath(previous),newTimer=timerPath(current)
+  assert(previous.files.has(oldTimer))
+  assert.deepEqual(previous.files.get(oldTimer),current.files.get(newTimer))
   for(const op of legacy.operations) {
-    if(op.execution?.script==='connector/scripts/timer.js') op.execution.script='connectors/scripts/timer.js'
+    if(op.execution?.script===oldTimer) op.execution.script=newTimer
   }
   assert.deepEqual(legacy,current.connectors[0])
 }
