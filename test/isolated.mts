@@ -356,15 +356,49 @@ try {
   const blank=await edit('createDataset',{area:other,installation,entry:'tracker',name:'Private'})
   assert.equal((await api('export',{dataset:blank.dataset})).data.records.sessions?.length||0,0)
   await edit('leave',{area:other,workspaceID,installation,generation})
-  const pending=await wait(await prep('start',9,{project:'Before revocation'}))
-  await edit('areaEnabled',{area,workspaceID,enabled:false})
-  await denied(approve(pending))
-  await denied(request(page,'current',{},true))
-  await denied(request(widget,'current',{},true))
-  await edit('areaEnabled',{area,workspaceID,enabled:true})
-  await denied(request(page,'current',{},true))
-  page.version=(await catalog()).bindings.find((b:any)=>b.id===page.id).version
+  const beforeSwitches=await catalog()
+  for(const client of [owner,peer]){
+    token=client
+    for(const enabled of [false,true]){
+      await assert.rejects(edit('areaEnabled',{area,workspaceID,enabled}),/areaEnabled returned 409 .*retired/)
+      await assert.rejects(edit('componentEnabled',{area,workspaceID,installation,generation,enabled}),
+        /componentEnabled returned 409 .*retired/)
+    }
+  }
+  const unchanged=await catalog()
+  assert.equal(unchanged.revision,beforeSwitches.revision)
+  assert.equal(unchanged.areaEnabled,true)
+  assert.deepEqual(unchanged.installations[0].pausedMemberAreas,[])
+  assert.deepEqual(unchanged.installations[0].pausedComponentAreas,[])
   assert.equal((await snap()).revision,9)
+  assert.equal((await snap(widget)).revision,9)
+  console.log('PASS both paired clients reject retired switches without revision or access changes')
+  const pending=await wait(await prep('start',9,{project:'Before revocation'}))
+  const toggle=async(item:any,enabled:boolean)=>{
+    const updated=await bind(item.kind,item.entry,{id:item.id,version:item.version,connector:connector.id,enabled})
+    assert.equal(updated.id,item.id)
+    assert.equal(updated.enabled,enabled)
+    assert.notEqual(updated.version,item.version)
+    Object.assign(item,updated)
+  }
+  token=owner
+  const stalePage={...page}
+  await toggle(page,false)
+  token=peer
+  await denied(approve(pending,true,stalePage))
+  await denied(request(page,'current',{},true))
+  assert.equal((await snap(widget)).revision,9)
+  await toggle(widget,false)
+  await denied(request(widget,'current',{},true))
+  await toggle(page,true)
+  token=owner
+  await denied(request(stalePage,'current',{},true))
+  await denied(request(widget,'current',{},true))
+  await denied(approve(pending))
+  assert.equal((await snap()).revision,9)
+  await toggle(widget,true)
+  assert.equal((await snap(widget)).revision,9)
+  console.log('PASS independent view and widget toggles invalidate stale access and approval across clients')
   // Only the local workspace receives this randomly generated test credential.
   // No service operations are invoked. Loading the page must not poll Track.
   const credentials={workspaceID,installation,entry:'toggl',declaration:'toggl',method:'token',
@@ -397,7 +431,7 @@ try {
   assert.equal(backed.length,3)
   assert.equal(backed.find(r=>r.id===old.id).project,'Adjusted')
   assert(!(await catalog()).installations.length)
-  console.log('PASS isolated Area, pause and re-enable, revocation, uninstall with retained records')
+  console.log('PASS isolated Area, revocation, uninstall with retained records')
 }finally{
   if(child.exitCode===null) {
     child.kill('SIGTERM')
